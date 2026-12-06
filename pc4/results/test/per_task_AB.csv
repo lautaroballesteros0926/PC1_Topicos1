@@ -1,0 +1,11 @@
+task_id,hard,task_success_A,stop_reason_A,answer_decision_A,answer_severity_A,answer_evidence_A,s_max_A,triggered_A,calls_A,tokens_A,latency_ms_A,verification_action_A,supported_A,p_yes_A,task_success_B,stop_reason_B,answer_decision_B,answer_severity_B,answer_evidence_B,s_max_B,triggered_B,calls_B,tokens_B,latency_ms_B,verification_action_B,supported_B,p_yes_B
+T01,False,True,SUCCESS,alert,high,"D18-P05,D18-P06,D18-P07",-2.4966,False,2,0,1659.4,,,{},True,SUCCESS,alert,high,"D18-P05,D06-P06,D18-P06",-2.4966,True,8,1350,10380.7,cite_verified,"D18-P05,D06-P06,D18-P06","{""D18-P05"": 0.6848, ""D18-P06"": 0.6217, ""D18-P07"": 0.5976, ""D06-P06"": 0.6748, ""D06-P07"": 0.6108, ""D06-P08"": 0.2112}"
+T02,False,True,SUCCESS,alert,medium,"D04-P01,D04-P02,D04-P05",1.2597,False,2,0,1537.2,,,{},True,SUCCESS,alert,medium,"D04-P01,D04-P02,D04-P05",1.2597,False,2,0,1560.2,,,{}
+T03,False,True,SUCCESS,alert,medium,"D20-P01,D20-P02,D20-P03",0.3287,False,2,0,1412.4,,,{},True,SUCCESS,alert,medium,"D20-P01,D20-P02,D20-P03",0.3287,False,2,0,1435.3,,,{}
+T04,True,False,SUCCESS,alert,high,"D17-P03,D17-P04,D03-P04",-0.2088,False,2,0,1541.2,,,{},False,SUCCESS,alert,high,"D17-P03,D17-P04,D03-P04",-0.2088,False,2,0,1539.7,,,{}
+T05,False,True,SUCCESS,alert,high,"D05-P01,D05-P02,D05-P03",-1.0249,False,2,0,1542.5,,,{},True,SUCCESS,alert,high,"D05-P01,D05-P02,D05-P03",-1.0249,False,2,0,1522.5,,,{}
+T06,False,True,SUCCESS,no_alert,low,,-3.778,False,2,0,1528.3,,,{},True,SUCCESS,no_alert,low,,-3.778,False,2,0,1534.2,,,{}
+T07,False,True,SUCCESS,alert,high,"D04-P01,D04-P02,D04-P05",3.3534,False,3,0,1559.3,,,{},True,SUCCESS,alert,high,"D04-P01,D04-P02,D04-P05",3.3534,False,3,0,1531.3,,,{}
+T08,True,False,SUCCESS,alert,high,"D06-P03,D06-P04,D06-P05",1.2918,False,2,0,1455.6,,,{},False,SUCCESS,alert,high,"D06-P03,D06-P04,D06-P05",1.2918,False,2,0,1486.4,,,{}
+T13,False,True,ABSTAIN,abstain,,,3.8678,False,2,0,1502.2,,,{},True,ABSTAIN,abstain,,,3.8678,False,2,0,1528.4,,,{}
+T15,True,True,SUCCESS,no_alert,low,,1.3421,False,2,0,1515.8,,,{},True,SUCCESS,no_alert,low,,1.3421,False,2,0,1588.3,,,{}
