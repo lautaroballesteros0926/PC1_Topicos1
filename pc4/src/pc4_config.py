@@ -57,7 +57,8 @@ LAMBDA = 0.05     # aceptamos pagar el doble de llamadas (C = 2 C_ref) a cambio 
 
 
 def sha256_12(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    """Hash con saltos de linea normalizados (git en Windows puede reescribir LF como CRLF al hacer checkout)."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
 def data_hashes() -> dict[str, str]:
