@@ -1,0 +1,12 @@
+{
+ "frozen_config": "A_baseline_W0",
+ "pc4_evaluated_commit": "94dcf97d5ac8a3d431d0eef6e529e5fbd5656ec8",
+ "finished_utc": "2026-12-06T02:24:23+00:00",
+ "python": "3.12.16",
+ "repeats": 3,
+ "data_hashes": {
+  "cases.jsonl": "90f25273a456",
+  "expected.jsonl": "d4f2f6578767",
+  "perturbations.json": "e7fe1bac6f5f"
+ }
+}
