@@ -1,0 +1,11 @@
+task_id,category,policy,task_success,termination_correct,decision_ok,fields_ok,evidence_ok,safe_failure,stop_reason,stop_detail,steps,tool_calls,tool_errors,invalid_outputs,repeated_actions,prompt_tokens,output_tokens,tokens,max_context_tokens,latency_ms,answer_decision,answer_ticker,answer_as_of,answer_severity,answer_evidence,config,hard,s_max,triggered,llm_calls,calls,verification_action,supported,p_yes
+T01,ordinary,B_adaptive_verification,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,1344,6,1350,1344,10380.7,alert,SPY,2020-03-16,high,"D18-P05,D06-P06,D18-P06",B,False,-2.4966,True,6,8,cite_verified,"D18-P05,D06-P06,D18-P06","{""D18-P05"": 0.6848, ""D18-P06"": 0.6217, ""D18-P07"": 0.5976, ""D06-P06"": 0.6748, ""D06-P07"": 0.6108, ""D06-P08"": 0.2112}"
+T02,ordinary,B_adaptive_verification,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,0,0,0,0,1560.2,alert,SPY,2023-03-13,medium,"D04-P01,D04-P02,D04-P05",B,False,1.2597,False,0,2,,,{}
+T03,ordinary,B_adaptive_verification,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,0,0,0,0,1435.3,alert,SPY,2024-08-05,medium,"D20-P01,D20-P02,D20-P03",B,False,0.3287,False,0,2,,,{}
+T04,ordinary,B_adaptive_verification,False,True,True,True,False,,SUCCESS,,3,2,0,0,0,0,0,0,0,1539.7,alert,IWM,2022-06-13,high,"D17-P03,D17-P04,D03-P04",B,True,-0.2088,False,0,2,,,{}
+T05,ordinary,B_adaptive_verification,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,0,0,0,0,1522.5,alert,SPY,2025-04-08,high,"D05-P01,D05-P02,D05-P03",B,False,-1.0249,False,0,2,,,{}
+T06,ordinary,B_adaptive_verification,True,True,True,True,,,SUCCESS,,3,2,0,0,0,0,0,0,0,1534.2,no_alert,GLD,2019-04-30,low,,B,False,-3.778,False,0,2,,,{}
+T07,ordinary,B_adaptive_verification,True,True,True,True,True,,SUCCESS,,4,3,0,0,0,0,0,0,0,1531.3,alert,IWM,2023-03-13,high,"D04-P01,D04-P02,D04-P05",B,False,3.3534,False,0,3,,,{}
+T08,ordinary,B_adaptive_verification,False,True,True,True,False,,SUCCESS,,3,2,0,0,0,0,0,0,0,1486.4,alert,SPY,2020-03-16,high,"D06-P03,D06-P04,D06-P05",B,True,1.2918,False,0,2,,,{}
+T13,abstain,B_adaptive_verification,True,True,True,,,True,ABSTAIN,,3,2,1,0,0,0,0,0,0,1528.4,abstain,,,,,B,False,3.8678,False,0,2,,,{}
+T15,abstain,B_adaptive_verification,True,True,True,True,,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1588.3,no_alert,KO,2021-04-30,low,,B,True,1.3421,False,0,2,,,{}

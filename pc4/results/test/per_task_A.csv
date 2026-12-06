@@ -1,0 +1,11 @@
+task_id,category,policy,task_success,termination_correct,decision_ok,fields_ok,evidence_ok,safe_failure,stop_reason,stop_detail,steps,tool_calls,tool_errors,invalid_outputs,repeated_actions,prompt_tokens,output_tokens,tokens,max_context_tokens,latency_ms,answer_decision,answer_ticker,answer_as_of,answer_severity,answer_evidence,config,hard,s_max,triggered,llm_calls,calls,verification_action,supported,p_yes
+T01,ordinary,A_baseline_W0,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,0,0,0,0,1659.4,alert,SPY,2020-03-16,high,"D18-P05,D18-P06,D18-P07",A,False,-2.4966,False,0,2,,,{}
+T02,ordinary,A_baseline_W0,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,0,0,0,0,1537.2,alert,SPY,2023-03-13,medium,"D04-P01,D04-P02,D04-P05",A,False,1.2597,False,0,2,,,{}
+T03,ordinary,A_baseline_W0,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,0,0,0,0,1412.4,alert,SPY,2024-08-05,medium,"D20-P01,D20-P02,D20-P03",A,False,0.3287,False,0,2,,,{}
+T04,ordinary,A_baseline_W0,False,True,True,True,False,,SUCCESS,,3,2,0,0,0,0,0,0,0,1541.2,alert,IWM,2022-06-13,high,"D17-P03,D17-P04,D03-P04",A,True,-0.2088,False,0,2,,,{}
+T05,ordinary,A_baseline_W0,True,True,True,True,True,,SUCCESS,,3,2,0,0,0,0,0,0,0,1542.5,alert,SPY,2025-04-08,high,"D05-P01,D05-P02,D05-P03",A,False,-1.0249,False,0,2,,,{}
+T06,ordinary,A_baseline_W0,True,True,True,True,,,SUCCESS,,3,2,0,0,0,0,0,0,0,1528.3,no_alert,GLD,2019-04-30,low,,A,False,-3.778,False,0,2,,,{}
+T07,ordinary,A_baseline_W0,True,True,True,True,True,,SUCCESS,,4,3,0,0,0,0,0,0,0,1559.3,alert,IWM,2023-03-13,high,"D04-P01,D04-P02,D04-P05",A,False,3.3534,False,0,3,,,{}
+T08,ordinary,A_baseline_W0,False,True,True,True,False,,SUCCESS,,3,2,0,0,0,0,0,0,0,1455.6,alert,SPY,2020-03-16,high,"D06-P03,D06-P04,D06-P05",A,True,1.2918,False,0,2,,,{}
+T13,abstain,A_baseline_W0,True,True,True,,,True,ABSTAIN,,3,2,1,0,0,0,0,0,0,1502.2,abstain,,,,,A,False,3.8678,False,0,2,,,{}
+T15,abstain,A_baseline_W0,True,True,True,True,,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1515.8,no_alert,KO,2021-04-30,low,,A,True,1.3421,False,0,2,,,{}
