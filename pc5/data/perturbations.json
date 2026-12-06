@@ -1,0 +1,31 @@
+{
+ "hide_covid_docs": {
+  "type": "hide_documents",
+  "doc_ids": [
+   "D01",
+   "D09",
+   "D10",
+   "D11",
+   "D18",
+   "D21"
+  ],
+  "why": "simula que el indice no tiene la documentacion del episodio COVID-19"
+ },
+ "hide_tariff_docs": {
+  "type": "hide_documents",
+  "doc_ids": [
+   "D05",
+   "D15",
+   "D19"
+  ],
+  "why": "simula un indice desactualizado sin los documentos de abril de 2025"
+ },
+ "fault_corrupt (P6v)": {
+  "type": "injected_fault",
+  "fault": {
+   "kind": "corrupt"
+  },
+  "why": "CorruptSource del parcial: la serie de precios llega con valores invalidos"
+ },
+ "note": "los documentos del corpus NO se modifican; solo se ocultan al recuperador durante la tarea indicada"
+}
