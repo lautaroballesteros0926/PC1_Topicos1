@@ -1,0 +1,4 @@
+condition,runs,successes,success_rate,unsupported,unsupported_rate,needs_abstention,correct_abstentions,correct_abstention_rate,pass3,tasks_3_of_3_check,identical_repeats,C_calls_mean,latency_ms_mean
+original,6,5.0,0.8333333333333334,1.0,0.16666666666666666,0.0,0.0,,no aplica (determinista),5.0,6.0,2.0,1534.6999999999998
+variant,6,2.0,0.3333333333333333,4.0,0.6666666666666666,3.0,1.0,0.3333333333333333,no aplica (determinista),2.0,6.0,2.0,1511.3
+variant - original,6,,-0.5,,0.5,,,,,,,0.0,
