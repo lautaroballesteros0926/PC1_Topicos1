@@ -1,0 +1,32 @@
+{
+ "dev": [
+  "DEV1",
+  "DEV2",
+  "DEV3",
+  "DEV4",
+  "DEV5",
+  "DEV6"
+ ],
+ "test": [
+  "T01",
+  "T02",
+  "T03",
+  "T04",
+  "T05",
+  "T06",
+  "T07",
+  "T08",
+  "T13",
+  "T15"
+ ],
+ "hard": {
+  "T04": "consulta generica de 2022; en la PC3 el recuperador puso primero passages de SVB (D17, D03)",
+  "T08": "exige el passage concreto del record del VIX (D01-P12 o D18-P08)",
+  "T15": "afirmacion falsa que mezcla KO 2021 con el episodio de 2022"
+ },
+ "excluded_from_pc3": {
+  "T09-T12": "fallo de la herramienta de senal antes de la fase de evidencia",
+  "T14": "fecha fuera de rango: la herramienta falla antes de la fase de evidencia"
+ },
+ "note": "las referencias de prueba (test_expected.jsonl) solo las lee src/evaluate.py; nunca entran al sistema"
+}
