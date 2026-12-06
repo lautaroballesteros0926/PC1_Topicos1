@@ -4,6 +4,7 @@
     python src/select_params.py                               # elige tau, theta y la regla solo con desarrollo
     python src/run_pc4.py --split dev  --configs A B          # confirma la configuracion elegida en desarrollo
     python src/run_pc4.py --split test --configs A B          # prueba (una sola vez; congela antes la configuracion)
+    python src/run_pc4.py --split test --configs B_probe --diagnostic   # diagnostico posterior (no cambia la decision)
 
 Las respuestas esperadas solo se leen aqui DESPUES de cada ejecucion, para puntuar: nunca entran al sistema.
 No se descarta ninguna ejecucion: errores, abstenciones y fallos quedan en per_task.csv y en las trazas.
@@ -53,16 +54,20 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["dev", "test"], required=True)
     ap.add_argument("--configs", nargs="+", choices=["A", "B", "B_probe"], default=["A", "B"])
+    ap.add_argument("--diagnostic", action="store_true",
+                    help="solo DESPUES de la prueba: B_probe sobre prueba en results/test_diagnostic (no cambia la decision)")
     args = ap.parse_args()
 
     tasks = C.read_jsonl(C.DATA / f"{args.split}_tasks.jsonl")
     params = C.load_verify_params()
     if "B" in args.configs and params["tau"] is None:
         raise SystemExit("Falta results/dev/selected_params.json: correr antes el desarrollo y select_params.py")
-    if args.split == "test":
+    if args.split == "test" and not args.diagnostic:
         if "B_probe" in args.configs:
-            raise SystemExit("B_probe es solo para desarrollo")
+            raise SystemExit("B_probe es solo para desarrollo (o --diagnostic despues de la prueba)")
         declare_test_config(params)
+    if args.diagnostic and not (C.RESULTS / "test" / "per_task_B.csv").exists():
+        raise SystemExit("--diagnostic solo se permite despues de la corrida de prueba")
 
     t0 = time.perf_counter()
     toolbox = build_scored_toolbox()
@@ -72,7 +77,7 @@ def main() -> None:
         verifier = QwenVerifier()
     setup_s = round(time.perf_counter() - t0, 1)
 
-    out_dir = C.RESULTS / args.split
+    out_dir = C.RESULTS / (f"{args.split}_diagnostic" if args.diagnostic else args.split)
     expected = {e["task_id"]: e for e in C.read_jsonl(C.DATA / f"{args.split}_expected.jsonl")}
     for cfg in args.configs:
         if cfg == "A":
@@ -90,7 +95,7 @@ def main() -> None:
             res["verification"] = policy.log
             res["rankings"] = toolbox.rankings
             res["config"] = cfg
-            trace_path = C.TRACES / args.split / f"{cfg}__{task['task_id']}.json"
+            trace_path = C.TRACES / out_dir.name / f"{cfg}__{task['task_id']}.json"
             trace_path.parent.mkdir(parents=True, exist_ok=True)
             trace_path.write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
             row = exp1_row(task, expected[task["task_id"]], res)          # puntuacion (lee la referencia aqui)
