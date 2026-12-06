@@ -1,0 +1,22 @@
+# Jupyter Lab para la PC5 CC0F4 (uso local: sin token, no exponer a la red).
+#   docker compose up          -> http://localhost:8893/lab
+#   docker compose down        -> detiene el contenedor (el volumen de modelos se conserva)
+# Se monta el repositorio completo porque la PC5 importa ../pc4/src, ../pc3/src y ../parcial/src (no los copia).
+services:
+  pc5:
+    build: ../pc4          # misma imagen y dependencias que la PC4 (ver ../pc4/Dockerfile)
+    image: cc0f4-pc4
+    ports:
+      - "8893:8888"
+    volumes:
+      - ../:/workspace/repo
+      - cc0f4_hf:/home/user/.cache/huggingface
+    working_dir: /workspace/repo/pc5
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
+      --ServerApp.root_dir=/workspace/repo/pc5
+      --IdentityProvider.token=''
+
+volumes:
+  cc0f4_hf:
+    name: cc0f4_hf   # cache de modelos compartida con la PC4
