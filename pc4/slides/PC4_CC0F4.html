@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+
+<meta charset="utf-8">
+<title>PC4 CC0F4 · Verificación adaptativa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  @page { size: 1281px 721px; margin: 0; }
+  :root {
+    --bg:#F1F3F6; --surface:#FFFFFF; --surface2:#E7EAF0;
+    --ink:#1B2027; --ink2:#4B5563; --ink3:#8A91A0;
+    --border:#D7DCE4; --border2:#BCC3CF;
+    --accent:#5646D6; --teal:#0E8074; --amber:#B0670C; --red:#A63527;
+    --low:#0E8074; --med:#B0670C; --high:#A63527;
+    --serif:'Fraunces', Cambria, Georgia, serif;
+    --sans:'IBM Plex Sans', Calibri, 'Segoe UI', Arial, sans-serif;
+    --mono:'IBM Plex Mono', Consolas, 'Courier New', monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#fff; }
+  body { font-family:var(--sans); color:var(--ink); font-variant-numeric:tabular-nums; }
+  .slide { width:1281px; height:721px; position:relative; overflow:hidden; background:var(--bg);
+           padding:44px 60px 0; page-break-after:always; break-after:page; }
+  .eyebrow { font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); }
+  h1 { font-family:var(--serif); font-style:italic; font-weight:600; font-size:42px; line-height:1.08; margin-top:8px; letter-spacing:-.2px; }
+  .lede { font-size:20px; line-height:1.45; color:var(--ink2); margin-top:10px; max-width:1050px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 26px; }
+  .tag { font-family:var(--mono); font-size:12.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); }
+  .mono { font-family:var(--mono); }
+  .foot { position:absolute; left:60px; right:60px; bottom:20px; display:flex; justify-content:space-between;
+          font-family:var(--mono); font-size:11.5px; color:var(--ink3); }
+  b { font-weight:600; color:var(--ink); }
+  .row { display:flex; gap:18px; }
+  .abs { position:absolute; }
+  .low{color:var(--low)} .med{color:var(--med)} .high{color:var(--high)} .acc{color:var(--accent)}
+  .chip { display:inline-block; font-family:var(--mono); font-size:13px; padding:2px 10px; border-radius:999px; border:1px solid var(--border2); color:var(--ink2); background:var(--surface); }
+  .chip.low{border-color:var(--low);color:var(--low)} .chip.med{border-color:var(--med);color:var(--med)} .chip.high{border-color:var(--high);color:var(--high)}
+  .chip.acc{border-color:var(--accent);color:var(--accent)}
+  .field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .field .k { font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); }
+  .field .v { font-family:var(--mono); font-size:22px; font-weight:500; }
+  .field .d { font-size:12.5px; color:var(--ink2); }
+  table { width:100%; border-collapse:collapse; font-size:16.5px; }
+  th { text-align:left; font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; text-transform:none; color:var(--ink3); font-weight:500; padding:9px 12px; border-bottom:1px solid var(--border); }
+  td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  td.n, th.n { text-align:right; font-family:var(--mono); }
+  td.m { font-family:var(--mono); }
+  .code { font-family:var(--mono); font-size:16px; line-height:1.55; color:var(--ink); }
+  .code .c { color:var(--ink3); }
+  .note { font-size:16.5px; color:var(--ink2); line-height:1.45; }
+  .eq { font-family:var(--serif); font-style:italic; font-size:22px; color:var(--ink); }
+  .eq sub { font-style:normal; font-family:var(--sans); font-size:.62em; }
+
+  .ei{color:var(--amber)} .ie{color:var(--teal)} .nn{color:var(--accent)}
+  .chip.ei{border-color:var(--amber);color:var(--amber)} .chip.ie{border-color:var(--teal);color:var(--teal)} .chip.nn{border-color:var(--accent);color:var(--accent)}
+  .seq { font-family:var(--mono); font-size:15.5px; letter-spacing:.04em; line-height:1.5; white-space:nowrap; }
+  .seq .cut { color:var(--red); font-weight:600; padding:0 3px; }
+  .seq .hl { background:#FDEBC8; border-radius:3px; padding:0 1px; font-weight:600; }
+  .bar { height:20px; border-radius:5px; background:var(--surface2); position:relative; }
+  .bar > i { position:absolute; left:0; top:0; bottom:0; border-radius:5px; display:block; }
+  .step { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 18px; flex:1; min-width:0; }
+  .step .n { font-family:var(--mono); font-size:12px; color:var(--ink3); letter-spacing:.07em; }
+  .step .t { font-size:18px; font-weight:600; margin-top:4px; }
+  .step .s { font-size:13.5px; color:var(--ink2); margin-top:6px; line-height:1.4; }
+  .arrow { align-self:center; font-size:22px; color:var(--ink3); }
+  .mini { background:var(--surface2); border-radius:8px; padding:7px 10px; margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--ink2); line-height:1.4; }
+  img.fig { display:block; width:100%; height:auto; }
+</style>
+</head>
+<body>
+<style>
+  .slide .note{font-size:21px; line-height:1.5}
+  .slide table td, .slide table th{padding-top:12px; padding-bottom:12px}
+  .slide .step .s{font-size:18px} .slide .step .t{font-size:22px}
+</style>
+<section class="slide" style="padding-top:64px">
+  <div class="eyebrow">CC0F4 · Tópicos de Ciencia de la Computación I · Práctica calificada 4</div>
+  <h1 style="font-size:52px; margin-top:21px; line-height:1.06">Verificar la evidencia solo cuando el recuperador duda</h1>
+  <p class="lede" style="font-size:23px; max-width:1000px; margin-top:21px">Una sola intervención sobre el workflow de la PC3: Qwen revisa los passages de la alerta si el Cross-Encoder tiene poca confianza. ¿Mejora el balance éxito–costo?</p>
+  <div class="card" style="margin-top:40px; padding:22px 26px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px 20px">
+    <div class="field"><span class="k">tareas</span><span class="v">6 + 10</span><span class="d">desarrollo + prueba (3 difíciles)</span></div>
+    <div class="field"><span class="k">A baseline</span><span class="v">8/10</span><span class="d">2,1 llamadas por tarea</span></div>
+    <div class="field"><span class="k">B verificación</span><span class="v">8/10</span><span class="d">2,7 llamadas por tarea</span></div>
+    <div class="field"><span class="k">U con λ = 0,05</span><span class="v">0,748 / 0,733</span><span class="d">A / B</span></div>
+    <div class="field"><span class="k">decisión</span><span class="v acc">A</span><span class="d">mismo éxito, menor costo</span></div>
+  </div>
+  <div class="abs" style="left:60px; bottom:52px">
+    <div style="font-size:23px; font-weight:500">Pedro Lautaro Quispe Ballesteros</div>
+    <div class="mono" style="font-size:15px; color:var(--ink3); margin-top:5px">Semanas 11 y 12 · continuación de PC1, PC2, parcial y PC3 · baseline commit 71fc880 · 2026-2</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">01 · Diseño</div>
+  <h1>A falla por evidencia; B revisa la evidencia solo si el reranker duda</h1>
+  <p class="lede">La severidad es código determinista (PC1). Lo incierto de una alerta es su respaldo documental.</p>
+  <div class="row" style="margin-top:40px; align-items:stretch; gap:10px">
+    <div class="step"><div class="n">PASO 1</div><div class="t">Buscar evidencia</div><div class="s">Recuperador C del parcial: e5 + BM25 + RRF + Cross-Encoder.</div><div class="mini">s_max = mejor score</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">PASO 2</div><div class="t">Calcular señal</div><div class="s">risk.compute_signal: severidad low / medium / high.</div><div class="mini">igual en A y B</div></div>
+    <div class="arrow">→</div>
+    <div class="step" style="border-color:var(--accent)"><div class="n">SOLO B</div><div class="t">¿s_max &lt; τ?</div><div class="s">Qwen juzga cada passage visto: p(Yes). Cita los que pasan θ; si ninguno, se abstiene.</div><div class="mini">τ = -2 · θ = 0,5</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">PASO 3</div><div class="t">Alerta</div><div class="s">El controlador de la PC3 valida la respuesta.</div><div class="mini">mismos límites</div></div>
+  </div>
+  <div class="note" style="margin-top:34px"><b>Hipótesis refutable:</b> B gana aciertos con poco costo extra. Se refuta si no gana o si U<sub>B</sub> &lt; U<sub>A</sub> con el λ declarado.</div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>1 / 4</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · Protocolo</div>
+  <h1>Todo se fijó en desarrollo antes de correr la prueba</h1>
+  <div class="row" style="margin-top:56px; align-items:stretch">
+    <div class="card" style="flex:1; padding:36px 34px">
+      <div class="tag">tareas</div>
+      <p style="font-size:23px; line-height:1.7; margin-top:14px"><b>6 de desarrollo</b> nuevas para elegir τ, θ, orden y regla.<br><b>10 de prueba</b> reservadas de la PC3; difíciles: T04, T08, T15.<br>Referencias solo al puntuar.</p>
+    </div>
+    <div class="card" style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:30px 16px; align-content:start; padding:36px 34px">
+      <div class="field"><span class="k">costo C</span><span class="v">llamadas</span><span class="d">herramientas + inferencias Qwen</span></div>
+      <div class="field"><span class="k">C_ref</span><span class="v">2</span><span class="d">buscar + calcular</span></div>
+      <div class="field"><span class="k">λ</span><span class="v">0,05</span><span class="d">doble costo = 5 puntos</span></div>
+      <div class="field"><span class="k">utilidad</span><span class="v" style="font-size:24px">S − λ·C/C_ref</span><span class="d">λ = 0 y λ = 0,05</span></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:56px; font-size:22px">En desarrollo B pasó de 4/6 a 5/6, pero hubo 10 combinaciones empatadas y la elección dependió de un solo caso (DEV6).</div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>2 / 4</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">03 · Resultados en prueba</div>
+  <h1>Mismo éxito, más costo: se conserva A</h1>
+  <div class="row" style="margin-top:30px; align-items:stretch; gap:22px">
+    <div class="card" style="flex:.85; padding:10px 20px"><table style="font-size:19px">
+      <tr><th></th><th class="n">A</th><th class="n">B</th><th class="n">B − A</th></tr>
+      <tr><td>aciertos</td><td class="n"><b>8/10</b></td><td class="n">8/10</td><td class="n">0</td></tr>
+      <tr><td>difíciles</td><td class="n">1/3</td><td class="n">1/3</td><td class="n">0</td></tr>
+      <tr><td>C (llamadas)</td><td class="n"><b>2,1</b></td><td class="n">2,7</td><td class="n">+0,6</td></tr>
+      <tr><td>tokens</td><td class="n">0</td><td class="n">1350</td><td class="n">+1350</td></tr>
+      <tr><td>latencia media</td><td class="n">1,5 s</td><td class="n">2,4 s</td><td class="n">+0,9 s</td></tr>
+      <tr><td>U (λ = 0)</td><td class="n">0,800</td><td class="n">0,800</td><td class="n">0</td></tr>
+      <tr><td>U (λ = 0,05)</td><td class="n"><b>0,7475</b></td><td class="n">0,7325</td><td class="n">-0,015</td></tr>
+    </table></div>
+    <div style="flex:1.15"><div class="card" style="padding:14px 18px; "><img class="fig" src="fig/fig_cost_success.png" style="max-height:470px; width:auto; max-width:100%; display:block; margin:0 auto"></div></div>
+  </div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>3 / 4</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">04 · Análisis y conclusión</div>
+  <h1>El cuello de botella es la señal de disparo, no el verificador</h1>
+  <div class="row" style="margin-top:26px; align-items:stretch; gap:20px">
+    <div style="flex:1.2"><div class="card" style="padding:14px 18px; "><img class="fig" src="fig/fig_trigger.png" style="max-height:330px; width:auto; max-width:100%; display:block; margin:0 auto"></div></div>
+    <div style="flex:.8; display:flex; flex-direction:column; gap:14px">
+      <div class="card" style="padding:16px 20px"><span class="chip high">desfavorable · T01</span><p style="font-size:17px; margin-top:8px">Única activación: +6 inferencias, ≈ 10 s y cita menos precisa (1 de 3 citas en el conjunto anotado).</p></div>
+      <div class="card" style="padding:16px 20px"><span class="chip low">favorable · no hubo</span><p style="font-size:17px; margin-top:8px">T04 y T08 fallan con s_max alto. Solo con un τ elegido después (≥ 0) Qwen habría corregido T04.</p></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:22px; font-size:19px"><b>Siguiente hipótesis:</b> disparar la verificación si el episodio de la pregunta no coincide con el de los documentos. Fuente: Snell et al. (2024), cómputo en inferencia según la dificultad (sem. 12). 10 tareas no autorizan generalizar.</div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>4 / 4</span></div>
+</section>
+</body>
+</html>
