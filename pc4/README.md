@@ -38,7 +38,7 @@ Es el mismo proyecto de la PC1, la PC2, el parcial y la PC3: *sistema con RAG h�
 
 La tabla por tarea está en `results/test/per_task_AB.csv` y las trazas en `results/traces/test/`.
 
-- **Desfavorable para B, T01:** es la única tarea donde se activa B (`s_max` = −2,50). Hace 6 inferencias más (≈ 11 s frente a 2 s) y cita D06-P06 (artículo del VIX) en vez de D18-P07. Sigue acertando, pero solo 1 de sus 3 citas está en el conjunto anotado, frente a 2 de 3 en A.
+- **Desfavorable para B, T01:** es la única tarea donde se activa B (`s_max` = −2,50). Hace 6 inferencias más (≈ 10 s frente a 2 s) y cita D06-P06 (artículo del VIX) en vez de D18-P07. Sigue acertando, pero solo 1 de sus 3 citas está en el conjunto anotado, frente a 2 de 3 en A.
 - **Favorable para B: no hay en la prueba.** Los fallos de A (T04 y T08) tienen `s_max` alto (−0,21 y 1,29), así que el disparador no los ve. En T08, además, ningún passage visto es la referencia: es un fallo de recuperación.
 - **Diagnóstico posterior** (`results/test_diagnostic/`, no se usó para decidir): con τ ≥ 0, Qwen habría puesto primero D02-P02 y D02-P01 en T04, lo que daría 9/10 con 3,8 o más llamadas por tarea. El verificador funciona en ese caso; **la señal de disparo no está calibrada** para los errores que importan.
 
