@@ -1,0 +1,285 @@
+{
+ "task_id": "T04",
+ "policy": "B_probe",
+ "stop_reason": "SUCCESS",
+ "stop_detail": "",
+ "answer": {
+  "decision": "alert",
+  "ticker": "IWM",
+  "as_of": "2022-06-13",
+  "severity": "high",
+  "evidence_ids": [
+   "D17-P03",
+   "D17-P04",
+   "D03-P04"
+  ],
+  "memory_ids": [],
+  "rationale": "rule: IWM 2022-06-13 severity high (score 6)"
+ },
+ "steps": 3,
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "invalid_outputs": 0,
+ "repeated_actions": 0,
+ "prompt_tokens": 1723,
+ "output_tokens": 6,
+ "max_context_tokens": 1723,
+ "latency_ms": 12118.2,
+ "seen_passages": [
+  "D17-P03",
+  "D17-P04",
+  "D03-P04",
+  "D03-P05",
+  "D02-P01",
+  "D02-P02"
+ ],
+ "signals": [
+  {
+   "ticker": "IWM",
+   "as_of": "2022-06-13",
+   "severity": "high",
+   "score": 6,
+   "ret5_pct": -9.17,
+   "vol20_pct": 34.14,
+   "dd20_pct": -10.61
+  }
+ ],
+ "memory_shown": [],
+ "injected_fault": null,
+ "trace": [
+  {
+   "task_id": "T04",
+   "step": 1,
+   "selected_tool": "search_evidence",
+   "arguments": {
+    "query": "Should a market-risk alert be issued for small caps (IWM) on 2022-06-13, amid the 2022 interest rate increases and market decline? Support it with evidence.",
+    "top_k": 3
+   },
+   "reason": "plan step 1: retrieve evidence for the question",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 1576.5,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 1576.5,
+   "observation": {
+    "passage_ids": [
+     "D17-P03",
+     "D17-P04",
+     "D03-P04",
+     "D03-P05",
+     "D02-P01",
+     "D02-P02"
+    ]
+   }
+  },
+  {
+   "task_id": "T04",
+   "step": 2,
+   "selected_tool": "compute_signal",
+   "arguments": {
+    "ticker": "IWM",
+    "as_of": "2022-06-13"
+   },
+   "reason": "plan step 2: compute the requested signal",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 17.5,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 17.5,
+   "observation": {
+    "ticker": "IWM",
+    "as_of": "2022-06-13",
+    "severity": "high",
+    "score": 6,
+    "ret5_pct": -9.17,
+    "vol20_pct": 34.14,
+    "dd20_pct": -10.61,
+    "attempts": 1
+   }
+  },
+  {
+   "task_id": "T04",
+   "step": 3,
+   "selected_tool": "finish",
+   "arguments": {
+    "decision": "alert",
+    "ticker": "IWM",
+    "as_of": "2022-06-13",
+    "severity": "high",
+    "evidence_ids": [
+     "D17-P03",
+     "D17-P04",
+     "D03-P04"
+    ],
+    "rationale": "rule: IWM 2022-06-13 severity high (score 6)"
+   },
+   "reason": "rule + adaptive verification (Qwen yes/no per passage)",
+   "decision_status": "accepted",
+   "observation_status": "final",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 1723,
+    "output": 6
+   },
+   "context_tokens": 1723,
+   "memory_tokens": 0,
+   "latency_ms": 10523.7,
+   "raw_output": null,
+   "stop_reason": "SUCCESS"
+  }
+ ],
+ "verification": {
+  "triggered": true,
+  "llm_calls": 6,
+  "judgments": [
+   {
+    "passage_id": "D17-P03",
+    "p_yes": 0.3409,
+    "prompt_tokens": 309,
+    "output_tokens": 1,
+    "latency_ms": 1890.5
+   },
+   {
+    "passage_id": "D17-P04",
+    "p_yes": 0.2767,
+    "prompt_tokens": 295,
+    "output_tokens": 1,
+    "latency_ms": 1750.2
+   },
+   {
+    "passage_id": "D03-P04",
+    "p_yes": 0.4334,
+    "prompt_tokens": 285,
+    "output_tokens": 1,
+    "latency_ms": 1693.1
+   },
+   {
+    "passage_id": "D03-P05",
+    "p_yes": 0.5194,
+    "prompt_tokens": 289,
+    "output_tokens": 1,
+    "latency_ms": 1774.5
+   },
+   {
+    "passage_id": "D02-P01",
+    "p_yes": 0.6068,
+    "prompt_tokens": 272,
+    "output_tokens": 1,
+    "latency_ms": 1664.7
+   },
+   {
+    "passage_id": "D02-P02",
+    "p_yes": 0.6636,
+    "prompt_tokens": 273,
+    "output_tokens": 1,
+    "latency_ms": 1649.8
+   }
+  ],
+  "s_max": -0.2088,
+  "supported": [],
+  "action": "keep_baseline"
+ },
+ "rankings": {
+  "Should a market-risk alert be issued for small caps (IWM) on 2022-06-13, amid the 2022 interest rate increases and market decline? Support it with evidence.": [
+   {
+    "chunk_id": "D17-C03",
+    "passage_ids": [
+     "D17-P03",
+     "D17-P04"
+    ],
+    "score": -0.2088
+   },
+   {
+    "chunk_id": "D03-C04",
+    "passage_ids": [
+     "D03-P04",
+     "D03-P05"
+    ],
+    "score": -2.0657
+   },
+   {
+    "chunk_id": "D02-C01",
+    "passage_ids": [
+     "D02-P01",
+     "D02-P02"
+    ],
+    "score": -2.1111
+   },
+   {
+    "chunk_id": "D03-C03",
+    "passage_ids": [
+     "D03-P03",
+     "D03-P04"
+    ],
+    "score": -2.5427
+   },
+   {
+    "chunk_id": "D02-C02",
+    "passage_ids": [
+     "D02-P02",
+     "D02-P03",
+     "D02-P04"
+    ],
+    "score": -3.6481
+   },
+   {
+    "chunk_id": "D04-C01",
+    "passage_ids": [
+     "D04-P01",
+     "D04-P02"
+    ],
+    "score": -3.9134
+   },
+   {
+    "chunk_id": "D02-C03",
+    "passage_ids": [
+     "D02-P04",
+     "D02-P05"
+    ],
+    "score": -4.5538
+   },
+   {
+    "chunk_id": "D10-C02",
+    "passage_ids": [
+     "D10-P02",
+     "D10-P03"
+    ],
+    "score": -5.854
+   },
+   {
+    "chunk_id": "D12-C01",
+    "passage_ids": [
+     "D12-P01",
+     "D12-P02",
+     "D12-P03"
+    ],
+    "score": -7.2156
+   },
+   {
+    "chunk_id": "D18-C01",
+    "passage_ids": [
+     "D18-P01",
+     "D18-P02"
+    ],
+    "score": -7.3926
+   }
+  ]
+ },
+ "config": "B_probe"
+}

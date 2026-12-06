@@ -1,0 +1,278 @@
+{
+ "task_id": "T05",
+ "policy": "B_probe",
+ "stop_reason": "SUCCESS",
+ "stop_detail": "",
+ "answer": {
+  "decision": "alert",
+  "ticker": "SPY",
+  "as_of": "2025-04-08",
+  "severity": "high",
+  "evidence_ids": [
+   "D05-P01",
+   "D05-P02",
+   "D05-P03"
+  ],
+  "memory_ids": [],
+  "rationale": "rule: SPY 2025-04-08 severity high (score 6)"
+ },
+ "steps": 3,
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "invalid_outputs": 0,
+ "repeated_actions": 0,
+ "prompt_tokens": 1255,
+ "output_tokens": 5,
+ "max_context_tokens": 1255,
+ "latency_ms": 9528.7,
+ "seen_passages": [
+  "D05-P01",
+  "D05-P02",
+  "D05-P03",
+  "D05-P04",
+  "D05-P05"
+ ],
+ "signals": [
+  {
+   "ticker": "SPY",
+   "as_of": "2025-04-08",
+   "severity": "high",
+   "score": 6,
+   "ret5_pct": -11.5,
+   "vol20_pct": 31.44,
+   "dd20_pct": -13.72
+  }
+ ],
+ "memory_shown": [],
+ "injected_fault": null,
+ "trace": [
+  {
+   "task_id": "T05",
+   "step": 1,
+   "selected_tool": "search_evidence",
+   "arguments": {
+    "query": "Should a market-risk alert be issued for SPY on 2025-04-08, after the April 2025 tariff announcements? Support it with evidence.",
+    "top_k": 3
+   },
+   "reason": "plan step 1: retrieve evidence for the question",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 1578.9,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 1578.9,
+   "observation": {
+    "passage_ids": [
+     "D05-P01",
+     "D05-P02",
+     "D05-P03",
+     "D05-P04",
+     "D05-P05"
+    ]
+   }
+  },
+  {
+   "task_id": "T05",
+   "step": 2,
+   "selected_tool": "compute_signal",
+   "arguments": {
+    "ticker": "SPY",
+    "as_of": "2025-04-08"
+   },
+   "reason": "plan step 2: compute the requested signal",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 19.2,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 19.2,
+   "observation": {
+    "ticker": "SPY",
+    "as_of": "2025-04-08",
+    "severity": "high",
+    "score": 6,
+    "ret5_pct": -11.5,
+    "vol20_pct": 31.44,
+    "dd20_pct": -13.72,
+    "attempts": 1
+   }
+  },
+  {
+   "task_id": "T05",
+   "step": 3,
+   "selected_tool": "finish",
+   "arguments": {
+    "decision": "alert",
+    "ticker": "SPY",
+    "as_of": "2025-04-08",
+    "severity": "high",
+    "evidence_ids": [
+     "D05-P01",
+     "D05-P02",
+     "D05-P03"
+    ],
+    "rationale": "rule: SPY 2025-04-08 severity high (score 6)"
+   },
+   "reason": "rule + adaptive verification (Qwen yes/no per passage)",
+   "decision_status": "accepted",
+   "observation_status": "final",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 1255,
+    "output": 5
+   },
+   "context_tokens": 1255,
+   "memory_tokens": 0,
+   "latency_ms": 7930.3,
+   "raw_output": null,
+   "stop_reason": "SUCCESS"
+  }
+ ],
+ "verification": {
+  "triggered": true,
+  "llm_calls": 5,
+  "judgments": [
+   {
+    "passage_id": "D05-P01",
+    "p_yes": 0.7599,
+    "prompt_tokens": 243,
+    "output_tokens": 1,
+    "latency_ms": 1568.1
+   },
+   {
+    "passage_id": "D05-P02",
+    "p_yes": 0.6521,
+    "prompt_tokens": 231,
+    "output_tokens": 1,
+    "latency_ms": 1485.6
+   },
+   {
+    "passage_id": "D05-P03",
+    "p_yes": 0.497,
+    "prompt_tokens": 221,
+    "output_tokens": 1,
+    "latency_ms": 1456.1
+   },
+   {
+    "passage_id": "D05-P04",
+    "p_yes": 0.5136,
+    "prompt_tokens": 276,
+    "output_tokens": 1,
+    "latency_ms": 1659.9
+   },
+   {
+    "passage_id": "D05-P05",
+    "p_yes": 0.724,
+    "prompt_tokens": 284,
+    "output_tokens": 1,
+    "latency_ms": 1686.3
+   }
+  ],
+  "s_max": -1.0249,
+  "supported": [],
+  "action": "keep_baseline"
+ },
+ "rankings": {
+  "Should a market-risk alert be issued for SPY on 2025-04-08, after the April 2025 tariff announcements? Support it with evidence.": [
+   {
+    "chunk_id": "D05-C01",
+    "passage_ids": [
+     "D05-P01",
+     "D05-P02",
+     "D05-P03"
+    ],
+    "score": -1.0249
+   },
+   {
+    "chunk_id": "D05-C02",
+    "passage_ids": [
+     "D05-P03",
+     "D05-P04",
+     "D05-P05"
+    ],
+    "score": -1.2035
+   },
+   {
+    "chunk_id": "D05-C03",
+    "passage_ids": [
+     "D05-P05"
+    ],
+    "score": -2.741
+   },
+   {
+    "chunk_id": "D10-C02",
+    "passage_ids": [
+     "D10-P02",
+     "D10-P03"
+    ],
+    "score": -5.4928
+   },
+   {
+    "chunk_id": "D15-C01",
+    "passage_ids": [
+     "D15-P01",
+     "D15-P02",
+     "D15-P03"
+    ],
+    "score": -6.1707
+   },
+   {
+    "chunk_id": "D11-C02",
+    "passage_ids": [
+     "D11-P03",
+     "D11-P04"
+    ],
+    "score": -6.742
+   },
+   {
+    "chunk_id": "D05-C05",
+    "passage_ids": [
+     "D05-P08",
+     "D05-P09"
+    ],
+    "score": -6.9055
+   },
+   {
+    "chunk_id": "D05-C06",
+    "passage_ids": [
+     "D05-P09",
+     "D05-P10",
+     "D05-P11"
+    ],
+    "score": -7.1749
+   },
+   {
+    "chunk_id": "D19-C03",
+    "passage_ids": [
+     "D19-P05",
+     "D19-P06"
+    ],
+    "score": -7.2667
+   },
+   {
+    "chunk_id": "D12-C01",
+    "passage_ids": [
+     "D12-P01",
+     "D12-P02",
+     "D12-P03"
+    ],
+    "score": -7.2788
+   }
+  ]
+ },
+ "config": "B_probe"
+}
