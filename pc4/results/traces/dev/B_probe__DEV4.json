@@ -1,0 +1,286 @@
+{
+ "task_id": "DEV4",
+ "policy": "B_probe",
+ "stop_reason": "SUCCESS",
+ "stop_detail": "",
+ "answer": {
+  "decision": "alert",
+  "ticker": "IWM",
+  "as_of": "2023-03-10",
+  "severity": "high",
+  "evidence_ids": [
+   "D04-P01",
+   "D04-P02",
+   "D04-P05"
+  ],
+  "memory_ids": [],
+  "rationale": "rule: IWM 2023-03-10 severity high (score 4)"
+ },
+ "steps": 3,
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "invalid_outputs": 0,
+ "repeated_actions": 0,
+ "prompt_tokens": 1535,
+ "output_tokens": 6,
+ "max_context_tokens": 1535,
+ "latency_ms": 11245.2,
+ "seen_passages": [
+  "D04-P01",
+  "D04-P02",
+  "D04-P05",
+  "D04-P06",
+  "D03-P01",
+  "D03-P02"
+ ],
+ "signals": [
+  {
+   "ticker": "IWM",
+   "as_of": "2023-03-10",
+   "severity": "high",
+   "score": 4,
+   "ret5_pct": -8.0,
+   "vol20_pct": 20.81,
+   "dd20_pct": -9.4
+  }
+ ],
+ "memory_shown": [],
+ "injected_fault": null,
+ "trace": [
+  {
+   "task_id": "DEV4",
+   "step": 1,
+   "selected_tool": "search_evidence",
+   "arguments": {
+    "query": "Should a market-risk alert be issued for IWM on 2023-03-10, the day Silicon Valley Bank failed? Support it with evidence.",
+    "top_k": 3
+   },
+   "reason": "plan step 1: retrieve evidence for the question",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 1688.9,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 1688.8,
+   "observation": {
+    "passage_ids": [
+     "D04-P01",
+     "D04-P02",
+     "D04-P05",
+     "D04-P06",
+     "D03-P01",
+     "D03-P02"
+    ]
+   }
+  },
+  {
+   "task_id": "DEV4",
+   "step": 2,
+   "selected_tool": "compute_signal",
+   "arguments": {
+    "ticker": "IWM",
+    "as_of": "2023-03-10"
+   },
+   "reason": "plan step 2: compute the requested signal",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 23.7,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 23.7,
+   "observation": {
+    "ticker": "IWM",
+    "as_of": "2023-03-10",
+    "severity": "high",
+    "score": 4,
+    "ret5_pct": -8.0,
+    "vol20_pct": 20.81,
+    "dd20_pct": -9.4,
+    "attempts": 1
+   }
+  },
+  {
+   "task_id": "DEV4",
+   "step": 3,
+   "selected_tool": "finish",
+   "arguments": {
+    "decision": "alert",
+    "ticker": "IWM",
+    "as_of": "2023-03-10",
+    "severity": "high",
+    "evidence_ids": [
+     "D04-P01",
+     "D04-P02",
+     "D04-P05"
+    ],
+    "rationale": "rule: IWM 2023-03-10 severity high (score 4)"
+   },
+   "reason": "rule + adaptive verification (Qwen yes/no per passage)",
+   "decision_status": "accepted",
+   "observation_status": "final",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 1535,
+    "output": 6
+   },
+   "context_tokens": 1535,
+   "memory_tokens": 0,
+   "latency_ms": 9532.2,
+   "raw_output": null,
+   "stop_reason": "SUCCESS"
+  }
+ ],
+ "verification": {
+  "triggered": true,
+  "llm_calls": 6,
+  "judgments": [
+   {
+    "passage_id": "D04-P01",
+    "p_yes": 0.7287,
+    "prompt_tokens": 268,
+    "output_tokens": 1,
+    "latency_ms": 1730.4
+   },
+   {
+    "passage_id": "D04-P02",
+    "p_yes": 0.6687,
+    "prompt_tokens": 254,
+    "output_tokens": 1,
+    "latency_ms": 1549.4
+   },
+   {
+    "passage_id": "D04-P05",
+    "p_yes": 0.6406,
+    "prompt_tokens": 224,
+    "output_tokens": 1,
+    "latency_ms": 1390.9
+   },
+   {
+    "passage_id": "D04-P06",
+    "p_yes": 0.5717,
+    "prompt_tokens": 271,
+    "output_tokens": 1,
+    "latency_ms": 1660.2
+   },
+   {
+    "passage_id": "D03-P01",
+    "p_yes": 0.6038,
+    "prompt_tokens": 258,
+    "output_tokens": 1,
+    "latency_ms": 1563.3
+   },
+   {
+    "passage_id": "D03-P02",
+    "p_yes": 0.6112,
+    "prompt_tokens": 260,
+    "output_tokens": 1,
+    "latency_ms": 1547.3
+   }
+  ],
+  "s_max": 3.1316,
+  "supported": [],
+  "action": "keep_baseline"
+ },
+ "rankings": {
+  "Should a market-risk alert be issued for IWM on 2023-03-10, the day Silicon Valley Bank failed? Support it with evidence.": [
+   {
+    "chunk_id": "D04-C01",
+    "passage_ids": [
+     "D04-P01",
+     "D04-P02"
+    ],
+    "score": 3.1316
+   },
+   {
+    "chunk_id": "D04-C05",
+    "passage_ids": [
+     "D04-P05",
+     "D04-P06"
+    ],
+    "score": 2.6844
+   },
+   {
+    "chunk_id": "D03-C01",
+    "passage_ids": [
+     "D03-P01",
+     "D03-P02"
+    ],
+    "score": 0.0605
+   },
+   {
+    "chunk_id": "D03-C06",
+    "passage_ids": [
+     "D03-P06",
+     "D03-P07"
+    ],
+    "score": -0.4845
+   },
+   {
+    "chunk_id": "D17-C07",
+    "passage_ids": [
+     "D17-P07",
+     "D17-P08",
+     "D17-P09"
+    ],
+    "score": -1.7319
+   },
+   {
+    "chunk_id": "D16-C01",
+    "passage_ids": [
+     "D16-P01",
+     "D16-P02",
+     "D16-P03"
+    ],
+    "score": -2.8542
+   },
+   {
+    "chunk_id": "D03-C10",
+    "passage_ids": [
+     "D03-P10",
+     "D03-P11",
+     "D03-P12"
+    ],
+    "score": -3.8706
+   },
+   {
+    "chunk_id": "D03-C09",
+    "passage_ids": [
+     "D03-P09",
+     "D03-P10"
+    ],
+    "score": -4.1552
+   },
+   {
+    "chunk_id": "D04-C03",
+    "passage_ids": [
+     "D04-P03",
+     "D04-P04"
+    ],
+    "score": -4.1672
+   },
+   {
+    "chunk_id": "D03-C04",
+    "passage_ids": [
+     "D03-P04",
+     "D03-P05"
+    ],
+    "score": -4.6036
+   }
+  ]
+ },
+ "config": "B_probe"
+}
