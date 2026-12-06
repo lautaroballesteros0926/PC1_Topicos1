@@ -1,0 +1,6 @@
+Question: {question}
+
+Passage [{passage_id}] from "{doc_title}":
+{text}
+
+Is this passage direct evidence for the specific market event, period and fact asked in the question? Answer Yes or No.
