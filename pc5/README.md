@@ -1,6 +1,7 @@
 # CC0F4 · PC5 — Robustez, confiabilidad y transferencia del vigilante de riesgo de mercado
 
 **Pedro Lautaro Quispe Ballesteros** · CC0F4 Tópicos de Ciencia de la Computación I (2026-2) · Semanas 13 a 15 · modalidad individual.
+Commit evaluado: `4bf016d` (`4bf016d8aef565e866b01094f76e2bc60811396f`, repositorio `lautaroballesteros0926/PC1_Topicos1`, rama `main`). Configuración congelada: la seleccionada en la PC4 (commit `94dcf97`).
 
 Es el mismo proyecto de la PC1 a la PC4. El análisis completo, con salidas guardadas, está en [`notebook/PC5_robustez_transferencia.ipynb`](notebook/PC5_robustez_transferencia.ipynb).
 
