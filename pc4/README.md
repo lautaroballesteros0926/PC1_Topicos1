@@ -1,6 +1,7 @@
 # CC0F4 · PC4 — Verificación adaptativa de alertas de riesgo de mercado
 
 **Pedro Lautaro Quispe Ballesteros** · CC0F4 Tópicos de Ciencia de la Computación I (2026-2) · Semanas 11 y 12 · modalidad individual.
+Commit evaluado: `94dcf97` (`94dcf97d5ac8a3d431d0eef6e529e5fbd5656ec8`, repositorio `lautaroballesteros0926/PC1_Topicos1`, rama `main`). Baseline A: commit `71fc880` (PC3).
 
 Es el mismo proyecto de la PC1, la PC2, el parcial y la PC3: *sistema con RAG híbrido para la detección temprana de riesgo de mercado con alertas sustentadas en evidencia*. El análisis completo, con salidas guardadas y una demostración en vivo, está en [`notebook/PC4_verificacion_adaptativa.ipynb`](notebook/PC4_verificacion_adaptativa.ipynb).
 
