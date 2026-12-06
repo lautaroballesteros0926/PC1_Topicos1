@@ -1,0 +1,4 @@
+case,episode,onset,source,evidence,ticker,rule_delay_days,cusum_delay_days,rule_false_alarm_days_pre,cusum_false_alarms_pre,rule_alarm_days_post
+X1,COVID-19 2020,2020-02-24,D01-P04,"On Monday, 24 February 2020, the Dow ... dropped more than 3%",SPY,0,0,0,1,21
+X2,carry trade 2024,2024-08-02,D20-P04,"the news acted as a catalyst for an equity market correction, with the S&P 500 losing 1.8%",SPY,0,1,0,1,7
+X3,aranceles 2025,2025-04-03,D05-P06,On April 3 ... The S&P 500 lost 4.84% of its value,SPY,0,0,12,1,21

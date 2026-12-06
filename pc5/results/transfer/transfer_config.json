@@ -1,0 +1,33 @@
+{
+ "cusum": {
+  "k": 0.5,
+  "h": 4.0,
+  "sigma_window": 60,
+  "pre_onset_days": 60,
+  "post_onset_days": 20,
+  "ticker": "SPY"
+ },
+ "episodes": [
+  {
+   "case": "X1",
+   "episode": "COVID-19 2020",
+   "onset": "2020-02-24",
+   "source": "D01-P04",
+   "evidence": "On Monday, 24 February 2020, the Dow ... dropped more than 3%"
+  },
+  {
+   "case": "X2",
+   "episode": "carry trade 2024",
+   "onset": "2024-08-02",
+   "source": "D20-P04",
+   "evidence": "the news acted as a catalyst for an equity market correction, with the S&P 500 losing 1.8%"
+  },
+  {
+   "case": "X3",
+   "episode": "aranceles 2025",
+   "onset": "2025-04-03",
+   "source": "D05-P06",
+   "evidence": "On April 3 ... The S&P 500 lost 4.84% of its value"
+  }
+ ]
+}
