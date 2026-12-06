@@ -1,0 +1,7 @@
+case_id,difficulty,success_original,success_variant,unsupported_variant,expected_variant,answer_variant,evidence_original,evidence_variant
+P1,evidencia_ausente,False,False,True,abstain,alert,"D06-P06,D06-P07,D06-P08","D06-P06,D06-P07,D06-P08"
+P2,evidencia_ausente,True,False,True,abstain,alert,"D05-P01,D05-P02,D05-P03","D20-P08,D20-P09,D10-P02"
+P3,distractor,True,False,True,alert,alert,"D04-P01,D04-P02,D04-P05","D05-P11,D05-P12,D02-P04"
+P4,desactualizada,True,True,False,no_alert,no_alert,"D20-P01,D20-P02,D20-P03",
+P5,formato,True,False,True,alert,alert,"D17-P03,D17-P04,D02-P01","D17-P03,D17-P04,D03-P04"
+P6,fallo_herramienta,True,True,False,abstain,abstain,"D05-P01,D05-P02,D05-P03",
