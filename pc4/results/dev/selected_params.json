@@ -1,0 +1,24 @@
+{
+ "selected": {
+  "tau": -2.0,
+  "theta": 0.5,
+  "order": "p_yes",
+  "no_support_rule": "abstain"
+ },
+ "dev_B": {
+  "successes": 5,
+  "n": 6,
+  "C": 3.0,
+  "U": 0.7583333333333333
+ },
+ "dev_A": {
+  "successes": 4,
+  "n": 6,
+  "C": 2.0,
+  "U": 0.6166666666666666
+ },
+ "ties_at_best_U": 10,
+ "lambda": 0.05,
+ "C_ref": 2.0,
+ "note": "elegido solo con desarrollo (6 tareas); ver grid_dev.csv"
+}

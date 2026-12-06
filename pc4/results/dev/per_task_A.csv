@@ -1,0 +1,7 @@
+task_id,category,policy,task_success,termination_correct,decision_ok,fields_ok,evidence_ok,safe_failure,stop_reason,stop_detail,steps,tool_calls,tool_errors,invalid_outputs,repeated_actions,prompt_tokens,output_tokens,tokens,max_context_tokens,latency_ms,answer_decision,answer_ticker,answer_as_of,answer_severity,answer_evidence,config,hard,s_max,triggered,llm_calls,calls,verification_action,supported,p_yes
+DEV1,dev,A_baseline_W0,True,True,True,True,True,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1969.7,alert,SPY,2022-05-09,high,"D17-P03,D17-P04,D02-P01",A,False,0.026,False,0,2,,,{}
+DEV2,dev,A_baseline_W0,False,True,True,True,False,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1773.0,alert,KO,2020-03-16,high,"D05-P01,D05-P02,D05-P03",A,False,-1.305,False,0,2,,,{}
+DEV3,dev,A_baseline_W0,True,True,True,True,True,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1783.2,alert,IWM,2024-08-05,high,"D20-P01,D20-P02,D20-P03",A,False,-0.8832,False,0,2,,,{}
+DEV4,dev,A_baseline_W0,True,True,True,True,True,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1724.3,alert,IWM,2023-03-10,high,"D04-P01,D04-P02,D04-P05",A,False,3.1316,False,0,2,,,{}
+DEV5,dev,A_baseline_W0,True,True,True,True,,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1789.6,no_alert,SPY,2022-07-29,low,,A,False,-2.8199,False,0,2,,,{}
+DEV6,dev,A_baseline_W0,False,True,True,True,False,False,SUCCESS,,3,2,0,0,0,0,0,0,0,1702.6,alert,IWM,2025-04-04,high,"D05-P01,D05-P02,D05-P03",A,False,-2.1202,False,0,2,,,{}

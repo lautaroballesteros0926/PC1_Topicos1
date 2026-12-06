@@ -1,0 +1,26 @@
+{
+ "split": "dev",
+ "configs": [
+  "A",
+  "B_probe"
+ ],
+ "verify_params": {
+  "trigger": "max_rerank_score < tau",
+  "tau": null,
+  "theta": null,
+  "max_passages_judged": 6,
+  "max_evidence_cited": 3,
+  "no_support_rule": null
+ },
+ "git_head": "unknown",
+ "finished_utc": "2026-12-06T02:05:06+00:00",
+ "setup_s": 216.2,
+ "python": "3.12.16",
+ "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+ "versions": {
+  "torch": "2.14.1+cpu",
+  "transformers": "5.21.0",
+  "sentence_transformers": "5.7.0",
+  "faiss": "1.15.1"
+ }
+}
