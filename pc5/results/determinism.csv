@@ -1,0 +1,13 @@
+task_id,identical_across_repeats,successes_of_3
+P1,True,0
+P1v,True,0
+P2,True,3
+P2v,True,0
+P3,True,3
+P3v,True,0
+P4,True,3
+P4v,True,3
+P5,True,3
+P5v,True,0
+P6,True,3
+P6v,True,3
