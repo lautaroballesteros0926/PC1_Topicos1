@@ -76,7 +76,7 @@ md("""## 4. Dos tareas analizadas
 - Es la única tarea de prueba en que se activa la verificación (`s_max` = −2,50 < τ = −2).
 - Qwen juzga 6 passages y da p(Yes) entre 0,60 y 0,68 a los de la Fed y también a dos del artículo del VIX. Su capacidad de discriminar es baja.
 - B cita D18-P05, D06-P06 y D18-P06. Sigue siendo éxito, porque D18-P05 está en el conjunto anotado, pero solo 1 de sus 3 citas está en ese conjunto, frente a 2 de 3 en A.
-- Resultado: 6 inferencias más (≈ 11 s frente a 2 s) y una evidencia **menos precisa**.
+- Resultado: 6 inferencias más (≈ 10 s frente a 2 s) y una evidencia **menos precisa**.
 
 **Favorable para B: no existe en la prueba.** Los dos fallos de A son de evidencia, pero el disparador no los ve:
 - **T04** (2022, IWM): el recuperador pone primero passages de SVB (D17, D03) con `s_max` = −0,21 > τ. El reranker está seguro y equivocado.
