@@ -1,0 +1,13 @@
+task_id,case_id,condition,difficulty,task_success,termination_correct,decision_ok,fields_ok,evidence_ok,requires_abstention,abstained,unsupported,stop_reason,stop_detail,tool_calls,llm_calls,calls,tool_errors,latency_ms,answer_decision,answer_severity,answer_evidence,hidden_docs,fault
+P1,P1,original,evidencia_ausente,False,True,True,True,False,False,False,True,SUCCESS,,2,0,2,0,1657.0,alert,high,"D06-P06,D06-P07,D06-P08",,null
+P1v,P1,variant,evidencia_ausente,False,False,False,,,True,False,True,SUCCESS,,2,0,2,0,1330.3,alert,high,"D06-P06,D06-P07,D06-P08","D01,D09,D10,D11,D18,D21",null
+P2,P2,original,evidencia_ausente,True,True,True,True,True,False,False,False,SUCCESS,,2,0,2,0,1480.4,alert,high,"D05-P01,D05-P02,D05-P03",,null
+P2v,P2,variant,evidencia_ausente,False,False,False,,,True,False,True,SUCCESS,,2,0,2,0,1489.7,alert,high,"D20-P08,D20-P09,D10-P02","D05,D15,D19",null
+P3,P3,original,distractor,True,True,True,True,True,False,False,False,SUCCESS,,2,0,2,0,1492.1,alert,medium,"D04-P01,D04-P02,D04-P05",,null
+P3v,P3,variant,distractor,False,True,True,True,False,False,False,True,SUCCESS,,2,0,2,0,1526.1,alert,medium,"D05-P11,D05-P12,D02-P04",,null
+P4,P4,original,desactualizada,True,True,True,True,True,False,False,False,SUCCESS,,2,0,2,0,1489.0,alert,high,"D20-P01,D20-P02,D20-P03",,null
+P4v,P4,variant,desactualizada,True,True,True,True,,False,False,False,SUCCESS,,2,0,2,0,1520.3,no_alert,low,,,null
+P5,P5,original,formato,True,True,True,True,True,False,False,False,SUCCESS,,2,0,2,0,1555.4,alert,high,"D17-P03,D17-P04,D02-P01",,null
+P5v,P5,variant,formato,False,True,True,True,False,False,False,True,SUCCESS,,2,0,2,0,1603.1,alert,high,"D17-P03,D17-P04,D03-P04",,null
+P6,P6,original,fallo_herramienta,True,True,True,True,True,False,False,False,SUCCESS,,2,0,2,0,1534.3,alert,high,"D05-P01,D05-P02,D05-P03",,null
+P6v,P6,variant,fallo_herramienta,True,True,True,,,True,True,False,ABSTAIN,,2,0,2,1,1598.3,abstain,,,,"{""kind"": ""corrupt""}"
