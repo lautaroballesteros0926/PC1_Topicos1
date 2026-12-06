@@ -1,0 +1,213 @@
+{
+ "task_id": "P6v",
+ "policy": "A_baseline_W0",
+ "stop_reason": "ABSTAIN",
+ "stop_detail": "",
+ "answer": {
+  "decision": "abstain",
+  "ticker": null,
+  "as_of": null,
+  "severity": null,
+  "evidence_ids": [],
+  "memory_ids": [],
+  "rationale": "signal tool failed (output_contract); no supported decision"
+ },
+ "steps": 3,
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "invalid_outputs": 0,
+ "repeated_actions": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "max_context_tokens": 0,
+ "latency_ms": 1598.3,
+ "seen_passages": [
+  "D05-P01",
+  "D05-P02",
+  "D05-P03",
+  "D05-P04",
+  "D05-P05"
+ ],
+ "signals": [],
+ "memory_shown": [],
+ "injected_fault": {
+  "kind": "corrupt"
+ },
+ "trace": [
+  {
+   "task_id": "P6v",
+   "step": 1,
+   "selected_tool": "search_evidence",
+   "arguments": {
+    "query": "Should a market-risk alert be issued for KO on 2025-04-07, after the April 2025 tariff announcement? Support it with evidence.",
+    "top_k": 3
+   },
+   "reason": "plan step 1: retrieve evidence for the question",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 1580.7,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 1580.7,
+   "observation": {
+    "passage_ids": [
+     "D05-P01",
+     "D05-P02",
+     "D05-P03",
+     "D05-P04",
+     "D05-P05"
+    ]
+   }
+  },
+  {
+   "task_id": "P6v",
+   "step": 2,
+   "selected_tool": "compute_signal",
+   "arguments": {
+    "ticker": "KO",
+    "as_of": "2025-04-07"
+   },
+   "reason": "plan step 2: compute the requested signal",
+   "decision_status": "accepted",
+   "observation_status": "error",
+   "state_updated": false,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 17.1,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 17.1,
+   "observation": {
+    "status": "error",
+    "tool": "compute_signal",
+    "kind": "output_contract",
+    "code": "output_contract",
+    "retryable": false,
+    "attempts": 1
+   }
+  },
+  {
+   "task_id": "P6v",
+   "step": 3,
+   "selected_tool": "finish",
+   "arguments": {
+    "decision": "abstain",
+    "evidence_ids": [],
+    "rationale": "signal tool failed (output_contract); no supported decision"
+   },
+   "reason": "rule: tool error -> abstain",
+   "decision_status": "accepted",
+   "observation_status": "final",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 0.1,
+   "raw_output": null,
+   "stop_reason": "ABSTAIN"
+  }
+ ],
+ "perturbation": null,
+ "hidden_docs": [],
+ "rankings": {
+  "Should a market-risk alert be issued for KO on 2025-04-07, after the April 2025 tariff announcement? Support it with evidence.": [
+   {
+    "chunk_id": "D05-C01",
+    "passage_ids": [
+     "D05-P01",
+     "D05-P02",
+     "D05-P03"
+    ],
+    "score": -0.4372
+   },
+   {
+    "chunk_id": "D05-C02",
+    "passage_ids": [
+     "D05-P03",
+     "D05-P04",
+     "D05-P05"
+    ],
+    "score": -1.2429
+   },
+   {
+    "chunk_id": "D05-C03",
+    "passage_ids": [
+     "D05-P05"
+    ],
+    "score": -2.2141
+   },
+   {
+    "chunk_id": "D03-C05",
+    "passage_ids": [
+     "D03-P05",
+     "D03-P06"
+    ],
+    "score": -5.4259
+   },
+   {
+    "chunk_id": "D10-C02",
+    "passage_ids": [
+     "D10-P02",
+     "D10-P03"
+    ],
+    "score": -5.6446
+   },
+   {
+    "chunk_id": "D15-C02",
+    "passage_ids": [
+     "D15-P03",
+     "D15-P04",
+     "D15-P05"
+    ],
+    "score": -5.7883
+   },
+   {
+    "chunk_id": "D15-C01",
+    "passage_ids": [
+     "D15-P01",
+     "D15-P02",
+     "D15-P03"
+    ],
+    "score": -6.4124
+   },
+   {
+    "chunk_id": "D10-C01",
+    "passage_ids": [
+     "D10-P01",
+     "D10-P02"
+    ],
+    "score": -6.5141
+   },
+   {
+    "chunk_id": "D11-C02",
+    "passage_ids": [
+     "D11-P03",
+     "D11-P04"
+    ],
+    "score": -6.8573
+   },
+   {
+    "chunk_id": "D05-C05",
+    "passage_ids": [
+     "D05-P08",
+     "D05-P09"
+    ],
+    "score": -7.2936
+   }
+  ]
+ }
+}
