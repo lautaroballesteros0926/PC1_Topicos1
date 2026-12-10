@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+
+<meta charset="utf-8">
+<title>PC5 CC0F4 · Robustez y transferencia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  @page { size: 1281px 721px; margin: 0; }
+  :root {
+    --bg:#F1F3F6; --surface:#FFFFFF; --surface2:#E7EAF0;
+    --ink:#1B2027; --ink2:#4B5563; --ink3:#8A91A0;
+    --border:#D7DCE4; --border2:#BCC3CF;
+    --accent:#5646D6; --teal:#0E8074; --amber:#B0670C; --red:#A63527;
+    --low:#0E8074; --med:#B0670C; --high:#A63527;
+    --serif:'Fraunces', Cambria, Georgia, serif;
+    --sans:'IBM Plex Sans', Calibri, 'Segoe UI', Arial, sans-serif;
+    --mono:'IBM Plex Mono', Consolas, 'Courier New', monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#fff; }
+  body { font-family:var(--sans); color:var(--ink); font-variant-numeric:tabular-nums; }
+  .slide { width:1281px; height:721px; position:relative; overflow:hidden; background:var(--bg);
+           padding:44px 60px 0; page-break-after:always; break-after:page; }
+  .eyebrow { font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); }
+  h1 { font-family:var(--serif); font-style:italic; font-weight:600; font-size:42px; line-height:1.08; margin-top:8px; letter-spacing:-.2px; }
+  .lede { font-size:20px; line-height:1.45; color:var(--ink2); margin-top:10px; max-width:1050px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 26px; }
+  .tag { font-family:var(--mono); font-size:12.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); }
+  .mono { font-family:var(--mono); }
+  .foot { position:absolute; left:60px; right:60px; bottom:20px; display:flex; justify-content:space-between;
+          font-family:var(--mono); font-size:11.5px; color:var(--ink3); }
+  b { font-weight:600; color:var(--ink); }
+  .row { display:flex; gap:18px; }
+  .abs { position:absolute; }
+  .low{color:var(--low)} .med{color:var(--med)} .high{color:var(--high)} .acc{color:var(--accent)}
+  .chip { display:inline-block; font-family:var(--mono); font-size:13px; padding:2px 10px; border-radius:999px; border:1px solid var(--border2); color:var(--ink2); background:var(--surface); }
+  .chip.low{border-color:var(--low);color:var(--low)} .chip.med{border-color:var(--med);color:var(--med)} .chip.high{border-color:var(--high);color:var(--high)}
+  .chip.acc{border-color:var(--accent);color:var(--accent)}
+  .field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .field .k { font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); }
+  .field .v { font-family:var(--mono); font-size:22px; font-weight:500; }
+  .field .d { font-size:12.5px; color:var(--ink2); }
+  table { width:100%; border-collapse:collapse; font-size:16.5px; }
+  th { text-align:left; font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; text-transform:none; color:var(--ink3); font-weight:500; padding:9px 12px; border-bottom:1px solid var(--border); }
+  td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  td.n, th.n { text-align:right; font-family:var(--mono); }
+  td.m { font-family:var(--mono); }
+  .code { font-family:var(--mono); font-size:16px; line-height:1.55; color:var(--ink); }
+  .code .c { color:var(--ink3); }
+  .note { font-size:16.5px; color:var(--ink2); line-height:1.45; }
+  .eq { font-family:var(--serif); font-style:italic; font-size:22px; color:var(--ink); }
+  .eq sub { font-style:normal; font-family:var(--sans); font-size:.62em; }
+
+  .ei{color:var(--amber)} .ie{color:var(--teal)} .nn{color:var(--accent)}
+  .chip.ei{border-color:var(--amber);color:var(--amber)} .chip.ie{border-color:var(--teal);color:var(--teal)} .chip.nn{border-color:var(--accent);color:var(--accent)}
+  .seq { font-family:var(--mono); font-size:15.5px; letter-spacing:.04em; line-height:1.5; white-space:nowrap; }
+  .seq .cut { color:var(--red); font-weight:600; padding:0 3px; }
+  .seq .hl { background:#FDEBC8; border-radius:3px; padding:0 1px; font-weight:600; }
+  .bar { height:20px; border-radius:5px; background:var(--surface2); position:relative; }
+  .bar > i { position:absolute; left:0; top:0; bottom:0; border-radius:5px; display:block; }
+  .step { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 18px; flex:1; min-width:0; }
+  .step .n { font-family:var(--mono); font-size:12px; color:var(--ink3); letter-spacing:.07em; }
+  .step .t { font-size:18px; font-weight:600; margin-top:4px; }
+  .step .s { font-size:13.5px; color:var(--ink2); margin-top:6px; line-height:1.4; }
+  .arrow { align-self:center; font-size:22px; color:var(--ink3); }
+  .mini { background:var(--surface2); border-radius:8px; padding:7px 10px; margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--ink2); line-height:1.4; }
+  img.fig { display:block; width:100%; height:auto; }
+</style>
+</head>
+<body>
+<style>
+  .slide .note{font-size:21px; line-height:1.5}
+  .slide table td, .slide table th{padding-top:11px; padding-bottom:11px}
+</style>
+<section class="slide" style="padding-top:64px">
+  <div class="eyebrow">CC0F4 · Tópicos de Ciencia de la Computación I · Práctica calificada 5</div>
+  <h1 style="font-size:52px; margin-top:21px; line-height:1.06">Determinista no es robusto: el vigilante ante casos difíciles</h1>
+  <p class="lede" style="font-size:23px; max-width:1000px; margin-top:21px">Congelé la configuración elegida en la PC4 (A, workflow W0), la probé con 6 casos nuevos y 6 variantes, y probé una extensión de detección de cambios.</p>
+  <div class="card" style="margin-top:40px; padding:22px 26px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px 20px">
+    <div class="field"><span class="k">originales</span><span class="v">5/6</span><span class="d">éxito</span></div>
+    <div class="field"><span class="k">variantes</span><span class="v">2/6</span><span class="d">éxito (−50 puntos)</span></div>
+    <div class="field"><span class="k">sin respaldo</span><span class="v">1/6 → 4/6</span><span class="d">alertas sin evidencia válida</span></div>
+    <div class="field"><span class="k">pass³</span><span class="v">no aplica</span><span class="d">3 repeticiones idénticas</span></div>
+    <div class="field"><span class="k">CUSUM</span><span class="v acc">no avisa antes</span><span class="d">3 episodios, piloto</span></div>
+  </div>
+  <div class="abs" style="left:60px; bottom:52px">
+    <div style="font-size:23px; font-weight:500">Pedro Lautaro Quispe Ballesteros</div>
+    <div class="mono" style="font-size:15px; color:var(--ink3); margin-top:5px">Semanas 13 a 15 · configuración congelada de la PC4 (commit 94dcf97) · 2026-2</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">01 · Robustez</div>
+  <h1>Ante variantes realistas, el éxito cae de 5/6 a 2/6</h1>
+  <div class="row" style="margin-top:28px; align-items:stretch; gap:22px">
+    <div style="flex:1.25"><div class="card" style="padding:14px 18px"><img class="fig" src="../fig/fig_robustness.png" style="max-height:480px; width:auto; max-width:100%; display:block; margin:0 auto"></div></div>
+    <div class="card" style="flex:.75; display:grid; grid-template-columns:1fr; gap:24px; align-content:start; padding:26px 28px">
+      <div class="field"><span class="k">esperado declarado antes</span><span class="v" style="font-size:22px">abstenerse · alertar · no_alert</span><span class="d">la variante puede cambiar la respuesta correcta</span></div>
+      <div class="field"><span class="k">abstención correcta</span><span class="v">1/3</span><span class="d">solo cuando falla la herramienta (P6)</span></div>
+      <div class="field"><span class="k">costo medio</span><span class="v">2,0 llamadas</span><span class="d">igual en ambas condiciones</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>1 / 4</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · Errores y confiabilidad</div>
+  <h1>Los fallos son alertas sin respaldo, y se repiten igual las tres veces</h1>
+  <div class="row" style="margin-top:48px; align-items:stretch; gap:20px">
+    <div class="card" style="flex:1; padding:30px 28px"><span class="chip high">P2v · evidencia incompleta</span>
+      <p style="font-size:22px; line-height:1.6; margin-top:16px">Sin los documentos de aranceles, cita passages del carry trade 2024 y la FOMC 2020, y alerta high igual.</p>
+      <div class="mini mono" style="margin-top:10px; font-size:14px; color:var(--ink3)">regla: alerta si hay cualquier passage</div></div>
+    <div class="card" style="flex:1; padding:30px 28px"><span class="chip high">P3v · distractor</span>
+      <p style="font-size:22px; line-height:1.6; margin-top:16px">«COVID y tasas 2022» en la pregunta: la búsqueda trae bonos 2025 y fines de 2022; nada de SVB.</p>
+      <div class="mini mono" style="margin-top:10px; font-size:14px; color:var(--ink3)">la consulta contamina la evidencia</div></div>
+    <div class="card" style="flex:1; padding:30px 28px"><span class="chip acc">éxito ≠ confiabilidad</span>
+      <p style="font-size:22px; line-height:1.6; margin-top:16px">83&nbsp;% de éxito con pass³&nbsp;=&nbsp;50&nbsp;%: fallos repartidos entre tareas. Aquí no aplica: el sistema es determinista.</p>
+      <div class="mini mono" style="margin-top:10px; font-size:14px; color:var(--ink3)">pass³ ≠ pass@k (Yao et al., 2024)</div></div>
+  </div>
+  <div class="note" style="margin-top:52px; font-size:23px">A solo se abstiene si falla la herramienta: <b>no comprueba que la evidencia sea del episodio</b>. Es lo mismo que señaló la PC4.</div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>2 / 4</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">03 · Transferencia · detección de cambios</div>
+  <h1>El CUSUM no avisa antes; sus alarmas previas son ambiguas</h1>
+  <div style="margin-top:22px"><div class="card" style="padding:14px 18px"><img class="fig" src="../fig/fig_transfer.png" style="max-height:380px; width:auto; max-width:100%; display:block; margin:0 auto"></div></div>
+  <div class="note" style="margin-top:18px; font-size:19px">CUSUM a la baja sobre retornos estandarizados (Page, 1954), k = 0,5 y h = 4 fijados antes. Las alarmas previas (27-01-2020, 24-07-2024, 11-03-2025) coinciden con tensiones reales: sin una etiqueta independiente no sé si son falsas o tempranas.</div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>3 / 4</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">04 · Conclusión y alcance</div>
+  <h1>Lo que falta no es estabilidad, es verificar la evidencia</h1>
+  <div class="row" style="margin-top:60px; align-items:stretch; gap:20px">
+    <div class="card" style="flex:1; padding:36px 32px"><div class="tag">límite encontrado</div><p style="font-size:23px; line-height:1.65; margin-top:16px">Determinista y barato (2 llamadas), pero emite alertas sin respaldo ante evidencia ausente, distractores y paráfrasis.</p></div>
+    <div class="card" style="flex:1; padding:36px 32px"><div class="tag">otro problema de IA</div><p style="font-size:23px; line-height:1.65; margin-top:16px">Cambiaría la comprobación de pertenencia: episodio aquí; cláusula o versión en contratos; y la referencia de éxito.</p></div>
+    <div class="card" style="flex:1; padding:36px 32px"><div class="tag">siguiente hipótesis</div><p style="font-size:23px; line-height:1.65; margin-top:16px">CUSUM como nivel de vigilancia, medido contra un indicador externo (saltos del VIX) en más episodios.</p></div>
+  </div>
+  <div class="note" style="margin-top:56px; font-size:23px">Alcance: 6 casos y 3 episodios, sin generalización estadística. No se usó LLM como juez.</div>
+  <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>4 / 4</span></div>
+</section>
+</body>
+</html>
