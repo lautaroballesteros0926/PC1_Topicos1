@@ -89,7 +89,7 @@ Los modelos (Qwen2.5-0.5B-Instruct, e5-small y el Cross-Encoder del parcial) se 
 | `src/run_pc4.py`, `src/select_params.py`, `src/analyze.py`, `src/make_figures.py`, `src/demo.py` | Corridas, selección en desarrollo, métricas, figuras y demo |
 | `data/` | Tareas, referencias y partición |
 | `results/` | Configuración declarada, resultados por tarea, resúmenes, diagnóstico y trazas |
-| `slides/` | Láminas (PDF) y guion |
+| `slides/` | Láminas de exposición (portada + 13, HTML y PDF); en `version_corta/`, la versión de 4 láminas del límite del enunciado |
 
 ## 7. Uso de IA
 
