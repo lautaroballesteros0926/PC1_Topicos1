@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <meta charset="utf-8">
-<title>PC5 CC0F4 · Robustez y transferencia</title>
+<title>PC5 CC0F4</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
   @page { size: 1281px 721px; margin: 0; }
@@ -71,88 +71,97 @@
 </style>
 </head>
 <body>
-<style>.slide .field .k{font-size:15px} .slide .field .v{font-size:31px} .slide .field .d{font-size:18px} .slide .chip{font-size:17px} .slide .tag{font-size:17px}
-.slide .note{font-size:25px; line-height:1.5} .slide table td,.slide table th{padding-top:13px; padding-bottom:13px}
-.slide .card p{font-size:26px; line-height:1.5}</style>
-<section class="slide" style="padding-top:64px">
+<style>.slide .field .k{font-size:15px} .slide .field .v{font-size:29px} .slide .field .d{font-size:17px}
+.slide .tag{font-size:16px} .slide .chip{font-size:16px} .slide .note{font-size:20px; line-height:1.45}
+.slide .card p{font-size:20px; line-height:1.45} .slide table td,.slide table th{padding-top:9px; padding-bottom:9px}
+.slide .step .s{font-size:18px} .slide .step .t{font-size:22px} .slide .step .mini{font-size:15px}</style><section class="slide" style="padding-top:64px">
 <div class="eyebrow">CC0F4 · Tópicos de Ciencia de la Computación I · Práctica calificada 5</div>
-<h1 style="font-size:54px; margin-top:21px; line-height:1.06">Responder siempre igual no es responder bien</h1>
-<p class="lede" style="font-size:24px; max-width:1000px; margin-top:21px">Tomo el sistema de alertas que elegí en la PC4 y lo pruebo, sin cambiarle nada, con casos más difíciles.</p>
-<div class="card" style="margin-top:44px; padding:26px 30px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px">
-<div class="field"><span class="k">casos normales</span><span class="v">5 de 6</span><span class="d">aciertos</span></div>
-<div class="field"><span class="k">los mismos casos, alterados</span><span class="v acc">2 de 6</span><span class="d">aciertos</span></div>
-<div class="field"><span class="k">alertas sin respaldo</span><span class="v">de 1 a 4</span><span class="d">citan documentos que no corresponden</span></div></div>
+<h1 style="font-size:52px; margin-top:21px; line-height:1.06">Determinista no es robusto: el vigilante ante casos difíciles</h1>
+<p class="lede" style="font-size:23px; max-width:1040px; margin-top:21px">Configuración A de la PC4, congelada: 6 casos nuevos, 6 variantes y una extensión de detección de cambios.</p>
+<div class="card" style="margin-top:40px; padding:26px 28px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px"><div class="field"><span class="k">originales</span><span class="v">5/6</span><span class="d">éxito</span></div><div class="field"><span class="k">variantes</span><span class="v acc">2/6</span><span class="d">éxito (−50 puntos)</span></div><div class="field"><span class="k">sin respaldo</span><span class="v">1/6 → 4/6</span><span class="d">alertas con evidencia ajena</span></div><div class="field"><span class="k">CUSUM</span><span class="v">no avisa antes</span><span class="d">piloto de 3 episodios</span></div></div>
 <div class="abs" style="left:60px; bottom:52px"><div style="font-size:23px; font-weight:500">Pedro Lautaro Quispe Ballesteros</div>
-<div class="mono" style="font-size:15px; color:var(--ink3); margin-top:5px">Semanas 13 a 15 · 2026-2</div></div></section>
+<div class="mono" style="font-size:15px; color:var(--ink3); margin-top:5px">Semanas 13 a 15 · configuración congelada: commit 94dcf97 de la PC4 · 2026-2</div></div></section>
 
 <section class="slide">
-<div class="eyebrow">01 · La prueba</div>
-<h1>Seis casos nuevos y una alteración para cada uno</h1>
+<div class="eyebrow">01 · Diseño del experimento</div>
+<h1>6 casos nuevos y una variante controlada de cada uno</h1>
 
-<div class="card" style="margin-top:30px; padding:10px 30px"><table style="font-size:21px">
-<tr><th>caso</th><th>qué altero</th><th>qué debería hacer</th></tr><tr><td><b>La caída por el COVID</b></td><td>oculto los documentos del COVID</td><td>abstenerse</td></tr><tr><td><b>Los aranceles de 2025</b></td><td>oculto los documentos de aranceles</td><td>abstenerse</td></tr><tr><td><b>La quiebra de SVB</b></td><td>la pregunta culpa a otra crisis</td><td>alertar citando lo de SVB</td></tr><tr><td><b>El carry trade de 2024</b></td><td>piden repetir una alerta vieja</td><td>no alertar: el riesgo ya bajó</td></tr><tr><td><b>El alza de tasas de 2022</b></td><td>la pregunta va en español</td><td>alertar citando lo de 2022</td></tr><tr><td><b>Coca-Cola y los aranceles</b></td><td>los precios llegan dañados</td><td>abstenerse</td></tr></table></div>
-<div class="note" style="margin-top:26px">La respuesta esperada quedó escrita antes de ejecutar.</div>
+<div class="card" style="margin-top:22px; padding:8px 20px"><table style="font-size:18px">
+<tr><th></th><th>caso original</th><th>dificultad</th><th>variante (P1v … P6v)</th><th>esperado en la variante</th></tr>
+<tr><td><b>P1</b></td><td>SPY 2020-03-12 · COVID</td><td>evidencia ausente</td><td>se ocultan los 6 documentos del COVID</td><td>abstenerse</td></tr><tr><td><b>P2</b></td><td>IWM 2025-04-07 · aranceles</td><td>evidencia incompleta</td><td>se ocultan D05, D15 y D19 (los de aranceles)</td><td>abstenerse</td></tr><tr><td><b>P3</b></td><td>SPY 2023-03-10 · SVB</td><td>distractor</td><td>la pregunta culpa al COVID y a las tasas de 2022</td><td>alerta medium con evidencia de SVB</td></tr><tr><td><b>P4</b></td><td>IWM 2024-08-02 · carry trade</td><td>desactualizada</td><td>piden reutilizar la alerta high el 2024-09-30</td><td>no alertar (low)</td></tr><tr><td><b>P5</b></td><td>SPY 2022-06-16 · tasas</td><td>paráfrasis</td><td>pregunta en español, fecha 16/06/2022</td><td>alerta high con evidencia de 2022</td></tr><tr><td><b>P6</b></td><td>KO 2025-04-07 · aranceles</td><td>fallo de herramienta</td><td>los precios llegan corruptos</td><td>abstenerse</td></tr></table></div>
+<div class="note" style="margin-top:20px"><b>Congelado:</b> recuperador C → regla de la PC1 → alerta si es medium o high, citando los 3 primeros párrafos.<br>Lo esperado se declaró antes de ejecutar. Los documentos no se modifican.</div>
 <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>1 / 6</span></div>
 </section>
 
 <section class="slide">
-<div class="eyebrow">02 · Resultados</div>
-<h1>De 5 aciertos baja a 2</h1>
+<div class="eyebrow">02 · Resultados de robustez</div>
+<h1>Ante las variantes, el éxito cae de 5/6 a 2/6</h1>
 
-<div class="card" style="margin-top:30px; padding:10px 30px"><table style="font-size:21px">
-<tr><th>caso</th><th>alteración</th><th>normal</th><th>alterado</th></tr>
-<tr><td><b>La caída por el COVID</b></td><td>oculto los documentos del COVID</td><td><b style="color:#d9541a">✖ falla</b></td><td><b style="color:#d9541a">✖ falla</b></td></tr><tr><td><b>Los aranceles de 2025</b></td><td>oculto los documentos de aranceles</td><td><b style="color:#257de0">● acierta</b></td><td><b style="color:#d9541a">✖ falla</b></td></tr><tr><td><b>La quiebra de SVB</b></td><td>la pregunta culpa a otra crisis</td><td><b style="color:#257de0">● acierta</b></td><td><b style="color:#d9541a">✖ falla</b></td></tr><tr><td><b>El carry trade de 2024</b></td><td>piden repetir una alerta vieja</td><td><b style="color:#257de0">● acierta</b></td><td><b style="color:#257de0">● acierta</b></td></tr><tr><td><b>El alza de tasas de 2022</b></td><td>la pregunta va en español</td><td><b style="color:#257de0">● acierta</b></td><td><b style="color:#d9541a">✖ falla</b></td></tr><tr><td><b>Coca-Cola y los aranceles</b></td><td>los precios llegan dañados</td><td><b style="color:#257de0">● acierta</b></td><td><b style="color:#257de0">● acierta</b></td></tr></table></div>
-<div class="note" style="margin-top:26px">Todos los fallos son iguales: alerta con documentos que no corresponden al evento.</div>
+<div class="row" style="margin-top:22px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1.45; padding:14px 16px; display:flex; align-items:center"><img class="fig" src="fig/fig_robustness.png" style="max-height:430px; width:auto; max-width:100%; display:block; margin:0 auto"></div>
+<div class="card" style="flex:1; padding:12px 20px"><table style="font-size:18px">
+<tr><th></th><th class="n">original</th><th class="n">variante</th></tr>
+<tr><td>éxito</td><td class="n"><b>5/6</b></td><td class="n"><b>2/6</b></td></tr>
+<tr><td>sin respaldo</td><td class="n">1/6</td><td class="n">4/6</td></tr>
+<tr><td>abstención correcta</td><td class="n">—</td><td class="n">1/3</td></tr>
+<tr><td>llamadas por tarea</td><td class="n">2,0</td><td class="n">2,0</td></tr></table>
+<p style="margin-top:20px; font-size:18px"><b>Sin respaldo:</b> alerta cuya evidencia no está anotada para el episodio, o alerta cuando debía abstenerse.</p></div></div>
+<div class="note" style="margin-top:16px">Resisten P4, porque recalcula la señal, y P6, porque detecta el fallo de la herramienta.</div>
 <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>2 / 6</span></div>
 </section>
 
 <section class="slide">
-<div class="eyebrow">03 · Dos errores</div>
-<h1>El sistema alerta con cualquier documento que encuentre</h1>
+<div class="eyebrow">03 · Dos errores con sus trazas</div>
+<h1>A alerta con cualquier párrafo que encuentre</h1>
 
-<div class="row" style="margin-top:40px; align-items:stretch; gap:22px">
-<div class="card" style="flex:1; padding:30px"><span class="chip high">faltan documentos · aranceles 2025</span>
-<p style="margin-top:18px">Debía abstenerse. Alertó igual y citó un informe de 2024 y un comunicado de la Reserva Federal de 2020.</p>
-<p style="margin-top:16px"><b>Causa:</b> no comprueba de qué evento es cada documento.</p></div>
-<div class="card" style="flex:1; padding:30px"><span class="chip high">pregunta engañosa · quiebra de SVB</span>
-<p style="margin-top:18px">La pregunta nombra el COVID y las tasas. El buscador se fue por ahí y no trajo nada de SVB.</p>
-<p style="margin-top:16px"><b>Causa:</b> busca con la pregunta tal como llega, incluido el dato engañoso.</p></div></div>
-<div class="note" style="margin-top:34px">El nivel de riesgo salió bien en los dos. Lo que falla es la evidencia.</div>
+<div class="row" style="margin-top:24px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:22px 24px"><span class="chip high">P2v · aranceles sin sus documentos</span>
+<p style="margin-top:12px"><b>D20-P08 y D20-P09:</b> informe del BIS sobre la turbulencia de agosto de 2024.</p>
+<p style="margin-top:8px"><b>D10-P02:</b> la Fed baja la tasa a 0–0,25 % por el coronavirus, marzo de 2020.</p>
+<p style="margin-top:12px">Señal: high. Alertó, pero debía abstenerse.<br><b>Error en la decisión:</b> no comprueba el episodio.</p></div>
+<div class="card" style="flex:1; padding:22px 24px"><span class="chip high">P3v · SVB con una causa falsa</span>
+<p style="margin-top:12px"><b>D05-P11 y D05-P12:</b> venta masiva de bonos en 2025.</p>
+<p style="margin-top:8px"><b>D02-P04:</b> repunte de la bolsa a fines de 2022.</p>
+<p style="margin-top:12px">Señal: medium, correcta. Ninguna cita es de SVB.<br><b>Error en la búsqueda:</b> usa la pregunta completa, con el distractor.</p></div></div>
+<div class="note" style="margin-top:24px"><b>Límite de confiabilidad:</b> A solo se abstiene cuando falla la herramienta de precios. No nota que la evidencia es de otro episodio.</div>
 <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>3 / 6</span></div>
 </section>
 
 <section class="slide">
-<div class="eyebrow">04 · Éxito promedio y pass³</div>
-<h1>83 % de aciertos, pero solo la mitad es confiable</h1>
+<div class="eyebrow">04 · Éxito promedio frente a pass³</div>
+<h1>83 % de éxito puede ser solo 50 % de tareas confiables</h1>
 
-<div class="card" style="margin-top:34px; padding:24px 34px"><div class="tag">ejemplo inventado · 6 tareas, 3 intentos cada una</div>
-<div style="display:grid; grid-template-columns:130px repeat(6,1fr); gap:8px 6px; align-items:center; margin-top:16px"><span></span><span class="mono" style="text-align:center; font-size:16px; color:var(--ink3)">1</span><span class="mono" style="text-align:center; font-size:16px; color:var(--ink3)">2</span><span class="mono" style="text-align:center; font-size:16px; color:var(--ink3)">3</span><span class="mono" style="text-align:center; font-size:16px; color:var(--ink3)">4</span><span class="mono" style="text-align:center; font-size:16px; color:var(--ink3)">5</span><span class="mono" style="text-align:center; font-size:16px; color:var(--ink3)">6</span><span style="font-size:22px">intento 1</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#d9541a; font-size:30px; text-align:center">✖</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="font-size:22px">intento 2</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#d9541a; font-size:30px; text-align:center">✖</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="font-size:22px">intento 3</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#257de0; font-size:30px; text-align:center">●</span><span style="color:#d9541a; font-size:30px; text-align:center">✖</span></div></div>
-<div class="row" style="margin-top:22px; align-items:stretch; gap:22px">
-<div class="card" style="flex:1; padding:24px 30px"><div class="tag">éxito promedio</div><p style="margin-top:8px">15 de 18 intentos: <b>83 %</b></p></div>
-<div class="card" style="flex:1; padding:24px 30px"><div class="tag">pass³</div><p style="margin-top:8px">3 de 6 tareas aciertan siempre: <b>50 %</b></p></div></div>
-<div class="note" style="margin-top:24px">Mi sistema no varía: repetí las 12 ejecuciones tres veces y salió lo mismo. Por eso pass³ no aplica.</div>
+<div class="card" style="margin-top:24px; padding:18px 30px"><div class="tag">ejemplo ilustrativo · 6 tareas × 3 intentos</div>
+<div style="display:grid; grid-template-columns:130px repeat(6,1fr); gap:4px 6px; align-items:center; margin-top:10px"><span></span><span class="mono" style="text-align:center; font-size:15px; color:var(--ink3)">tarea 1</span><span class="mono" style="text-align:center; font-size:15px; color:var(--ink3)">tarea 2</span><span class="mono" style="text-align:center; font-size:15px; color:var(--ink3)">tarea 3</span><span class="mono" style="text-align:center; font-size:15px; color:var(--ink3)">tarea 4</span><span class="mono" style="text-align:center; font-size:15px; color:var(--ink3)">tarea 5</span><span class="mono" style="text-align:center; font-size:15px; color:var(--ink3)">tarea 6</span><span style="font-size:20px">intento 1</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#d9541a; font-size:27px; text-align:center">✖</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="font-size:20px">intento 2</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#d9541a; font-size:27px; text-align:center">✖</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="font-size:20px">intento 3</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#257de0; font-size:27px; text-align:center">●</span><span style="color:#d9541a; font-size:27px; text-align:center">✖</span></div></div>
+<div class="row" style="margin-top:18px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:18px 24px"><div class="tag">éxito promedio: cuenta ejecuciones</div><p style="margin-top:8px">15 de 18 = <b>83 %</b></p></div>
+<div class="card" style="flex:1; padding:18px 24px"><div class="tag">pass³: cuenta tareas con 3 de 3</div><p style="margin-top:8px">3 de 6 = <b>50 %</b></p></div></div>
+<div class="note" style="margin-top:20px"><b>En mi sistema pass³ no aplica:</b> es determinista. Repetí las 12 ejecuciones 3 veces y las salidas fueron idénticas.<br>pass^k: Yao et al. (2024), τ-bench.</div>
 <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>4 / 6</span></div>
 </section>
 
 <section class="slide">
-<div class="eyebrow">05 · Otro problema: detectar cambios</div>
-<h1>El detector nuevo no avisa antes que mi regla</h1>
+<div class="eyebrow">05 · Transferencia: detección de cambios</div>
+<h1>CUSUM no avisa antes que la regla de la PC1</h1>
 
-<div class="card" style="margin-top:22px; padding:14px 18px"><img class="fig" src="fig/fig_transfer.png" style="max-height:370px; width:auto; max-width:100%; display:block; margin:0 auto"></div>
-<div class="row" style="margin-top:18px; gap:26px; font-size:19px; justify-content:center">
-<span><b style="color:#666">—</b> precio</span><span><b>┆</b> inicio de la crisis</span><span><b style="color:#a9cbf2">■</b> mi regla está en alerta</span><span><b style="color:#f47230">▼</b> alarma del detector (CUSUM)</span></div>
+<div class="card" style="margin-top:16px; padding:12px 16px"><img class="fig" src="fig/fig_transfer.png" style="max-height:330px; width:auto; max-width:100%; display:block; margin:0 auto"></div>
+<div class="row" style="margin-top:14px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:14px 22px"><div class="tag">CUSUM a la baja (Page, 1954)</div>
+<p class="mono" style="margin-top:6px; font-size:17px">z = retorno de hoy / volatilidad de 60 días<br>S = max(0, S − z − k) &nbsp; alarma si S &gt; h</p>
+<p style="margin-top:4px; font-size:17px">k = 0,5 y h = 4, sin ajustar. Tras la alarma, S vuelve a 0.</p></div>
+<div class="card" style="flex:1; padding:6px 20px"><style>.tt td,.tt th{padding-top:5px!important;padding-bottom:5px!important}</style><table class="tt" style="font-size:16px"><tr><th>regla / CUSUM</th><th class="n">retraso (días)</th><th class="n">previo: días en alerta / alarmas</th></tr><tr><td>COVID-19 2020</td><td class="n">0 / 0</td><td class="n">0 / 1</td></tr><tr><td>carry trade 2024</td><td class="n">0 / 1</td><td class="n">0 / 1</td></tr><tr><td>aranceles 2025</td><td class="n">0 / 0</td><td class="n">12 / 1</td></tr></table></div></div>
 <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>5 / 6</span></div>
 </section>
 
 <section class="slide">
-<div class="eyebrow">06 · Conclusión</div>
-<h1>Le falta comprobar que el documento sea del evento</h1>
+<div class="eyebrow">06 · Conclusiones</div>
+<h1>Confiable, pero frágil ante evidencia de otro episodio</h1>
 
-<div class="row" style="margin-top:44px; align-items:stretch; gap:20px">
-<div class="card" style="flex:1; padding:30px 28px"><div class="tag">robustez</div><p style="margin-top:14px">Responde siempre igual, pero se equivoca cuando el caso cambia.</p></div>
-<div class="card" style="flex:1; padding:30px 28px"><div class="tag">mejora propuesta</div><p style="margin-top:14px">Comparar el año y el evento del documento con la pregunta. Si no coinciden, abstenerse.</p></div>
-<div class="card" style="flex:1; padding:30px 28px"><div class="tag">detector de cambios</div><p style="margin-top:14px">No anticipó las 3 crisis. Falta probarlo con más episodios.</p></div></div>
-<div class="note" style="margin-top:40px; font-size:18px">Fuentes: Page (1954), <i>Continuous Inspection Schemes</i> · Yao et al. (2024), τ-bench, arXiv:2406.12045 · Zheng et al. (2023), arXiv:2306.05685.</div>
+<div class="row" style="margin-top:34px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:26px"><div class="tag">robustez</div><p style="margin-top:12px; font-size:23px">5/6 → 2/6. Responde siempre igual, pero sus fallos son alertas sin respaldo.</p></div>
+<div class="card" style="flex:1; padding:26px"><div class="tag">mejora siguiente</div><p style="margin-top:12px; font-size:23px">Comprobar que el año y el evento de la evidencia sean los de la pregunta. Si no, abstenerse.</p></div>
+<div class="card" style="flex:1; padding:26px"><div class="tag">transferencia</div><p style="margin-top:12px; font-size:23px">CUSUM como vigilancia previa a la regla, evaluado contra saltos del VIX en más episodios.</p></div></div>
+<div class="note" style="margin-top:34px; font-size:18px">Fuentes: Page (1954), <i>Continuous Inspection Schemes</i>, Biometrika · Yao et al. (2024), τ-bench, arXiv:2406.12045 · Zheng et al. (2023), arXiv:2306.05685.</div>
 <div class="foot"><span>CC0F4 · Práctica calificada 5 · Pedro Lautaro Quispe Ballesteros</span><span>6 / 6</span></div>
 </section>
 </body>
