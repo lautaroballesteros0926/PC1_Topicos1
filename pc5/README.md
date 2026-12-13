@@ -79,7 +79,7 @@ python src/analyze.py && python src/transfer.py && python src/make_figures.py
 | `src/analyze.py`, `src/make_figures.py`, `src/make_notebook.py` | Métricas, figuras y cuaderno |
 | `data/` | Casos, esperados y perturbaciones |
 | `results/` | Por ejecución, por caso, resumen, determinismo, transferencia, trazas y figuras |
-| `slides/` | Láminas de exposición (portada + 14, HTML y PDF); en `version_corta/`, la versión de 4 láminas del límite del enunciado |
+| `slides/` | Láminas de exposición (portada + 6, HTML y PDF) |
 
 ## 6. Fuentes, uso de IA y aportes
 
