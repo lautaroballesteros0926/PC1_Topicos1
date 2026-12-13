@@ -71,237 +71,98 @@
 </style>
 </head>
 <body>
-<style>
-  .slide .note{font-size:21px; line-height:1.5}
-  .slide table td, .slide table th{padding-top:10px; padding-bottom:10px}
-  .slide .step .s{font-size:18px} .slide .step .t{font-size:22px}
-  .slide .card p{font-size:20px; line-height:1.55}
-</style>
+<style>.slide .field .k{font-size:15px} .slide .field .v{font-size:31px} .slide .field .d{font-size:18px} .slide .chip{font-size:17px} .slide .tag{font-size:17px}
+.slide .note{font-size:25px; line-height:1.5} .slide table td,.slide table th{padding-top:13px; padding-bottom:13px}
+.slide .card p{font-size:26px; line-height:1.5} .slide .step{padding:30px 22px} .slide .step .s{font-size:22px; margin-top:10px} .slide .step .t{font-size:25px}</style>
 <section class="slide" style="padding-top:64px">
-  <div class="eyebrow">CC0F4 · Tópicos de Ciencia de la Computación I · Práctica calificada 4</div>
-  <h1 style="font-size:52px; margin-top:21px; line-height:1.06">Verificar la evidencia solo cuando el recuperador duda</h1>
-  <p class="lede" style="font-size:23px; max-width:1000px; margin-top:21px">Una sola intervención sobre el workflow de la PC3: Qwen revisa los passages de la alerta cuando el Cross-Encoder tiene poca confianza. ¿Mejora el balance entre éxito y costo?</p>
-  <div class="card" style="margin-top:40px; padding:22px 26px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px 20px">
-    <div class="field"><span class="k">tareas</span><span class="v">6 + 10</span><span class="d">desarrollo + prueba (3 difíciles)</span></div>
-    <div class="field"><span class="k">A · baseline</span><span class="v">8/10</span><span class="d">2,1 llamadas por tarea</span></div>
-    <div class="field"><span class="k">B · verificación</span><span class="v">8/10</span><span class="d">2,7 llamadas por tarea</span></div>
-    <div class="field"><span class="k">utilidad (λ = 0,05)</span><span class="v">0,748 / 0,733</span><span class="d">A / B</span></div>
-    <div class="field"><span class="k">decisión</span><span class="v acc">A</span><span class="d">mismo éxito, menor costo</span></div>
-  </div>
-  <div class="abs" style="left:60px; bottom:52px">
-    <div style="font-size:23px; font-weight:500">Pedro Lautaro Quispe Ballesteros</div>
-    <div class="mono" style="font-size:15px; color:var(--ink3); margin-top:5px">Semanas 11 y 12 · continuación de PC1, PC2, parcial y PC3 · baseline commit 71fc880 · 2026-2</div>
-  </div>
+<div class="eyebrow">CC0F4 · Tópicos de Ciencia de la Computación I · Práctica calificada 4</div>
+<h1 style="font-size:54px; margin-top:21px; line-height:1.06">¿Conviene revisar la evidencia cuando el buscador duda?</h1>
+<p class="lede" style="font-size:24px; max-width:1000px; margin-top:21px">Alertas de riesgo de mercado sustentadas con documentos: comparo el sistema original con uno que pide una segunda revisión a Qwen.</p>
+<div class="card" style="margin-top:44px; padding:26px 30px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px">
+<div class="field"><span class="k">A · sistema original</span><span class="v">8 de 10</span><span class="d">2,1 llamadas por tarea</span></div>
+<div class="field"><span class="k">B · con revisión</span><span class="v">8 de 10</span><span class="d">2,7 llamadas por tarea</span></div>
+<div class="field"><span class="k">decisión</span><span class="v acc">me quedo con A</span><span class="d">acierta lo mismo y cuesta menos</span></div></div>
+<div class="abs" style="left:60px; bottom:52px"><div style="font-size:23px; font-weight:500">Pedro Lautaro Quispe Ballesteros</div>
+<div class="mono" style="font-size:15px; color:var(--ink3); margin-top:5px">Semanas 11 y 12 · 2026-2</div></div></section>
+
+<section class="slide">
+<div class="eyebrow">01 · Qué cambia</div>
+<h1>B es igual que A, con un paso más</h1>
+
+<div class="row" style="margin-top:74px; align-items:stretch; gap:10px">
+<div class="step"><div class="n">A Y B</div><div class="t">Buscar</div><div class="s">Encuentra los párrafos que hablan del evento.</div></div><div class="arrow">→</div>
+<div class="step"><div class="n">A Y B</div><div class="t">Medir el riesgo</div><div class="s">Una regla sobre los precios: bajo, medio o alto.</div></div><div class="arrow">→</div>
+<div class="step" style="border-color:var(--accent); border-width:2px"><div class="n">SOLO B</div><div class="t">Revisar si hay duda</div><div class="s">Qwen lee cada párrafo y dice si sirve como evidencia.</div></div><div class="arrow">→</div>
+<div class="step"><div class="n">A Y B</div><div class="t">Alertar</div><div class="s">Emite la alerta y cita hasta tres párrafos.</div></div></div>
+<div class="note" style="margin-top:64px"><b>Hipótesis:</b> B acierta más que A y cuesta solo un poco más.</div>
+<div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>1 / 6</span></div>
 </section>
 
 <section class="slide">
-  <div class="eyebrow">01 · Problema y continuidad</div>
-  <h1>Mismo proyecto: partimos de lo que sí funcionó en la PC3</h1>
-  
-  
-  <div class="card" style="margin-top:30px; padding:10px 22px"><table style="font-size:19px">
-    <tr><th>entrega</th><th>qué dejó</th><th>qué usa la PC4</th></tr>
-    <tr><td><b>PC1</b></td><td>regla de severidad en código (el LLM no la aplicaba bien)</td><td>risk.compute_signal</td></tr>
-    <tr><td><b>PC2 · parcial</b></td><td>corpus de 21 documentos y 150 passages, recuperador C</td><td>búsqueda de evidencia</td></tr>
-    <tr><td><b>PC3</b></td><td>workflow W0: <b>12/15</b> · agente W1 con Qwen: <b>1/15</b></td><td>W0 es el baseline <b>A</b></td></tr>
-    <tr><td><b>PC4</b></td><td colspan="2">una sola intervención sobre A y una comparación controlada A frente a B</td></tr>
-  </table></div>
-  <div class="note" style="margin-top:28px">En la PC3, los fallos de W0 en tareas normales (T04, T08) fueron de <b>evidencia</b>, no de severidad. Ahí está el cuello de botella.</div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>1 / 13</span></div>
+<div class="eyebrow">02 · Cómo comparo</div>
+<h1>Ajusto con unas tareas y mido con otras</h1>
+
+<div class="row" style="margin-top:44px; align-items:stretch; gap:22px">
+<div class="card" style="flex:1; padding:30px"><div class="tag">6 tareas para ajustar</div><p style="margin-top:14px">Con ellas elijo a partir de qué nivel de duda interviene Qwen.</p></div>
+<div class="card" style="flex:1; padding:30px"><div class="tag">10 tareas para medir</div><p style="margin-top:14px">Reservadas de la PC3. Tres son difíciles. No las uso para ajustar.</p></div></div>
+<div class="row" style="margin-top:22px; align-items:stretch; gap:22px">
+<div class="card" style="flex:1; padding:30px"><div class="tag">una tarea se acierta si</div><p style="margin-top:14px">la decisión y el nivel de riesgo son correctos, y cita al menos un párrafo del evento.</p></div>
+<div class="card" style="flex:1; padding:30px"><div class="tag">utilidad = éxito − costo</div><p style="margin-top:14px">Gastar el doble de llamadas me cuesta 5 puntos de éxito.</p></div></div>
+<div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>2 / 6</span></div>
 </section>
 
 <section class="slide">
-  <div class="eyebrow">02 · Pregunta e hipótesis</div>
-  <h1>Una variable cambia, todo lo demás queda fijo</h1>
-  
-  
-  <div class="row" style="margin-top:34px; align-items:stretch; gap:20px">
-    <div class="card" style="flex:1; padding:28px 30px"><div class="tag">cambia</div>
-      <p style="margin-top:12px">Una <b>revisión condicionada de la evidencia</b> antes de emitir la alerta.</p></div>
-    <div class="card" style="flex:1.2; padding:28px 30px"><div class="tag">queda fijo</div>
-      <p style="margin-top:12px">Tareas · corpus · recuperador C · compute_signal · controlador y límites de la PC3 · Qwen2.5-0.5B (misma revisión).</p></div>
-    <div class="card" style="flex:1.2; padding:28px 30px; border-color:var(--accent)"><div class="tag">hipótesis refutable</div>
-      <p style="margin-top:12px">B acierta más que A con poco costo extra. <b>Se refuta</b> si B no gana aciertos o si U<sub>B</sub> &lt; U<sub>A</sub> con el λ declarado.</p></div>
-  </div>
-  <div class="note" style="margin-top:30px">Intervención elegida del enunciado: <b>verificación adaptativa</b> de señales inciertas (la sugerida para riesgo de mercado).</div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>2 / 13</span></div>
+<div class="eyebrow">03 · Resultados</div>
+<h1>Aciertan lo mismo, pero B cuesta más</h1>
+
+<div class="card" style="margin-top:36px; padding:14px 32px"><table style="font-size:24px">
+<tr><th>10 tareas de prueba</th><th class="n">A · original</th><th class="n">B · con revisión</th></tr>
+<tr><td>aciertos</td><td class="n"><b>8 de 10</b></td><td class="n"><b>8 de 10</b></td></tr>
+<tr><td>aciertos en las difíciles</td><td class="n">1 de 3</td><td class="n">1 de 3</td></tr>
+<tr><td>llamadas por tarea</td><td class="n"><b>2,1</b></td><td class="n">2,7</td></tr>
+<tr><td>tiempo por tarea</td><td class="n"><b>1,5 s</b></td><td class="n">2,4 s</td></tr>
+<tr><td>utilidad</td><td class="n"><b>0,7475</b></td><td class="n">0,7325</td></tr></table></div>
+<div class="note" style="margin-top:30px">La hipótesis no se cumplió en estas 10 tareas.</div>
+<div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>3 / 6</span></div>
 </section>
 
 <section class="slide">
-  <div class="eyebrow">03 · Arquitectura A y B</div>
-  <h1>A y B comparten todo salvo un paso antes de alertar</h1>
-  
-  
-  <div class="row" style="margin-top:40px; align-items:stretch; gap:10px">
-    <div class="step"><div class="n">PASO 1</div><div class="t">Buscar evidencia</div><div class="s">Recuperador C: e5 + BM25 + RRF + Cross-Encoder.</div><div class="mini">s_max = mejor puntaje</div></div>
-    <div class="arrow">→</div>
-    <div class="step"><div class="n">PASO 2</div><div class="t">Calcular señal</div><div class="s">risk.compute_signal: low, medium o high.</div><div class="mini">igual en A y B</div></div>
-    <div class="arrow">→</div>
-    <div class="step" style="border-color:var(--accent)"><div class="n">SOLO B</div><div class="t">¿s_max &lt; τ?</div><div class="s">Qwen juzga cada passage: p(Yes). Cita los que pasan θ; si ninguno, se abstiene.</div><div class="mini">τ = −2 · θ = 0,5</div></div>
-    <div class="arrow">→</div>
-    <div class="step"><div class="n">PASO 3</div><div class="t">Alerta</div><div class="s">El controlador de la PC3 valida la respuesta final.</div><div class="mini">mismos límites</div></div>
-  </div>
-  <div class="note" style="margin-top:34px">A = W0 de la PC3 importado <b>sin cambios</b> (commit 71fc880). Si s_max ≥ τ, B responde exactamente igual que A y no gasta nada extra.</div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>3 / 13</span></div>
+<div class="eyebrow">04 · Por qué B no ayudó</div>
+<h1>Los dos fallos quedaron fuera de la revisión</h1>
+
+<div class="row" style="margin-top:22px; align-items:stretch; gap:20px">
+<div class="card" style="flex:2; padding:14px 18px"><img class="fig" src="fig/fig_trigger.png" style="max-height:455px; width:auto; max-width:100%; display:block; margin:0 auto"></div>
+<div class="card" style="flex:.75; padding:26px 24px">
+<p><b style="color:#257de0">●</b> A acierta</p><p style="margin-top:8px"><b style="color:#f47230">✖</b> A falla</p>
+<p style="margin-top:26px">El buscador se equivocó sin dar señales de duda.</p></div></div>
+<div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>4 / 6</span></div>
 </section>
 
 <section class="slide">
-  <div class="eyebrow">04 · Señal de disparo y verificador</div>
-  <h1>Dos números deciden B: la confianza del reranker y p(Yes)</h1>
-  
-  
-  <div class="row" style="margin-top:28px; align-items:stretch; gap:22px">
-    <div class="card" style="flex:1; padding:26px 28px">
-      <div class="field"><span class="k">s_max</span><span class="v" style="font-size:26px">confianza del recuperador</span><span class="d">el mejor puntaje del Cross-Encoder entre los resultados (escala logit: negativo = poca confianza)</span></div>
-      <div class="field" style="margin-top:24px"><span class="k">p(Yes)</span><span class="v" style="font-size:26px">opinión de Qwen</span><span class="d">probabilidad de que Qwen responda «Yes» a «¿este passage es evidencia del evento?», en una sola pasada y sin muestreo</span></div>
-    </div>
-    <div class="card" style="flex:.9; padding:10px 22px"><div class="tag" style="margin-top:12px">ejemplo real · T01 (s_max = −2,50)</div>
-      <table style="font-size:17px; margin-top:6px"><tr><th>passage</th><th class="n">p(Yes)</th><th>θ = 0,5</th></tr><tr><td class="mono">D18-P05</td><td class="n">0,68</td><td>✓ pasa</td></tr><tr><td class="mono">D18-P06</td><td class="n">0,62</td><td>✓ pasa</td></tr><tr><td class="mono">D18-P07</td><td class="n">0,60</td><td>✓ pasa</td></tr><tr><td class="mono">D06-P06</td><td class="n">0,67</td><td>✓ pasa</td></tr><tr><td class="mono">D06-P07</td><td class="n">0,61</td><td>✓ pasa</td></tr><tr><td class="mono">D06-P08</td><td class="n">0,21</td><td>✗</td></tr></table></div>
-  </div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>4 / 13</span></div>
+<div class="eyebrow">05 · Dos ejemplos</div>
+<h1>Qwen revisó donde no hacía falta</h1>
+
+<div class="row" style="margin-top:40px; align-items:stretch; gap:22px">
+<div class="card" style="flex:1; padding:30px"><span class="chip high">sí revisó · caída por el COVID</span>
+<p style="margin-top:18px">A ya acertaba. Qwen cambió una cita buena por otra que no estaba anotada como evidencia.</p>
+<p style="margin-top:16px"><b>Citas correctas: de 2 a 1.</b><br><b>Tiempo: de 2 a 10 segundos.</b></p></div>
+<div class="card" style="flex:1; padding:30px"><span class="chip low">no revisó · alza de tasas 2022</span>
+<p style="margin-top:18px">El buscador trajo informes sobre la quiebra de SVB, que fue en 2023. Nadie lo notó.</p>
+<p style="margin-top:16px"><b>Si Qwen hubiera revisado, se corregía:</b> 9 de 10, con 3,8 llamadas por tarea.</p></div></div>
+<div class="note" style="margin-top:30px">Lo segundo lo probé después de medir. No lo usé para decidir.</div>
+<div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>5 / 6</span></div>
 </section>
 
 <section class="slide">
-  <div class="eyebrow">05 · Tareas</div>
-  <h1>6 tareas para ajustar y 10 para probar, sin mezclarlas</h1>
-  
-  
-  <div class="row" style="margin-top:30px; align-items:stretch; gap:22px">
-    <div class="card" style="flex:1; padding:26px 28px"><div class="tag">desarrollo · 6 nuevas</div>
-      <p style="margin-top:12px">Pares activo-fecha que no están en la prueba (SPY 2022-05-09, KO 2020-03-16, IWM 2024-08-05, IWM 2023-03-10, SPY 2022-07-29, IWM 2025-04-04). <b>Solo sirven para elegir τ, θ, el orden y la regla.</b></p></div>
-    <div class="card" style="flex:1; padding:26px 28px"><div class="tag">prueba · 10 reservadas de la PC3</div>
-      <p style="margin-top:12px">T01–T08, T13 y T15. Difíciles: <b>T04</b> (consulta genérica de 2022), <b>T08</b> (passage concreto del VIX) y <b>T15</b> (afirmación falsa). Se excluyen T09–T12 y T14: fallan antes de la evidencia.</p></div>
-  </div>
-  <div class="note" style="margin-top:26px">Éxito = criterio de la PC3: decisión, activo, fecha y severidad correctos, y ≥ 1 passage del conjunto anotado. La abstención prevista (T13) cuenta como éxito.</div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>5 / 13</span></div>
-</section>
+<div class="eyebrow">06 · Conclusión</div>
+<h1>Me quedo con A; falta una mejor señal de duda</h1>
 
-<section class="slide">
-  <div class="eyebrow">06 · Métricas</div>
-  <h1>La utilidad castiga el costo según una preferencia declarada</h1>
-  
-  
-  <div class="row" style="margin-top:30px; align-items:stretch; gap:22px">
-    <div class="card" style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:26px 16px; align-content:start; padding:28px 30px">
-      <div class="field"><span class="k">S · éxito</span><span class="v">aciertos / 10</span><span class="d">con el denominador a la vista</span></div>
-      <div class="field"><span class="k">C · costo</span><span class="v">llamadas</span><span class="d">herramientas + inferencias de Qwen</span></div>
-      <div class="field"><span class="k">C_ref</span><span class="v">2</span><span class="d">plan mínimo: buscar + calcular</span></div>
-      <div class="field"><span class="k">λ</span><span class="v">0,05</span><span class="d">el doble de costo vale 5 puntos</span></div>
-    </div>
-    <div class="card" style="flex:1; padding:28px 30px"><div class="tag">fórmula y ejemplo con A</div>
-      <div class="mono" style="font-size:30px; margin-top:16px">U = S − λ · C / C_ref</div>
-      <p style="margin-top:18px" class="mono">U_A = 0,80 − 0,05 · 2,1 / 2<br>&nbsp;&nbsp;&nbsp;&nbsp;= 0,80 − 0,0525 = <b>0,7475</b></p>
-      <p style="margin-top:10px; font-size:18px; color:var(--ink2)">Se reporta con λ = 0 (solo éxito) y con λ = 0,05. Ambos fijados antes de la prueba.</p></div>
-  </div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>6 / 13</span></div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow">07 · Desarrollo</div>
-  <h1>τ = −2 se eligió en desarrollo, pero dependió de un solo caso</h1>
-  
-  
-  <div class="row" style="margin-top:28px; align-items:stretch; gap:22px">
-    <div class="card" style="flex:1; padding:26px 28px"><div class="tag">cómo se eligió</div>
-      <p style="margin-top:12px">Grilla gruesa: τ ∈ {−3 … 2, ∞}, θ ∈ {0,5 … 0,9}, orden y regla. Gana la mayor U en desarrollo; desempates fijados antes (menor costo, θ cerca de 0,5, abstenerse).</p>
-      <p style="margin-top:10px">Resultado: A 4/6 → B 5/6, con <b>10 combinaciones empatadas</b>.</p></div>
-    <div class="card" style="flex:1; padding:26px 28px"><div class="tag">el caso que decidió · DEV6</div>
-      <p style="margin-top:12px">Pide citar la «mayor pérdida de dos días» (D05-P07). Qwen le da <b>0,896</b>, apenas más que a D05-P01 (0,872). Ordenar por p(Yes) lo pone primero → acierto.</p>
-      <p style="margin-top:10px">s_max de DEV6 = −2,12: por eso τ = −2 basta.</p></div>
-  </div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>7 / 13</span></div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow">08 · Resultados en prueba</div>
-  <h1>Mismo éxito, más costo: se conserva A</h1>
-  
-  
-  <div class="card" style="margin-top:26px; padding:10px 26px"><table style="font-size:20px">
-    <tr><th></th><th class="n">A</th><th class="n">B</th><th class="n">B − A</th></tr>
-    <tr><td>aciertos</td><td class="n"><b>8/10</b></td><td class="n">8/10</td><td class="n">0</td></tr>
-    <tr><td>difíciles</td><td class="n">1/3</td><td class="n">1/3</td><td class="n">0</td></tr>
-    <tr><td>costo C (llamadas por tarea)</td><td class="n"><b>2,1</b></td><td class="n">2,7</td><td class="n">+0,6</td></tr>
-    <tr><td>inferencias de Qwen · tokens</td><td class="n">0 · 0</td><td class="n">6 · 1350</td><td class="n">+6 · +1350</td></tr>
-    <tr><td>latencia media</td><td class="n">1,5 s</td><td class="n">2,4 s</td><td class="n">+0,9 s</td></tr>
-    <tr><td>U con λ = 0</td><td class="n">0,800</td><td class="n">0,800</td><td class="n">0</td></tr>
-    <tr><td>U con λ = 0,05</td><td class="n"><b>0,7475</b></td><td class="n">0,7325</td><td class="n">−0,015</td></tr>
-  </table></div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>8 / 13</span></div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow">09 · Calidad frente a costo</div>
-  <h1>B se mueve a la derecha sin subir: paga más por lo mismo</h1>
-  
-  
-  <div class="row" style="margin-top:20px; align-items:stretch; gap:20px">
-    <div style="flex:1.5"><div class="card" style="padding:14px 18px"><img class="fig" src="fig/fig_cost_success.png" style="max-height:440px; width:auto; max-width:100%; display:block; margin:0 auto"></div></div>
-    <div class="card" style="flex:.6; padding:22px 22px">
-      <p style="font-size:18px"><b>Eje x:</b> costo medio (llamadas por tarea).</p>
-      <p style="font-size:18px; margin-top:8px"><b>Eje y:</b> aciertos de 10.</p>
-      <p style="font-size:18px; margin-top:8px"><b style="color:#257de0">●</b> A · <b style="color:#f47230">●</b> B</p>
-      <p style="font-size:18px; margin-top:8px"><b style="color:#9c9c9c">gris</b>: otros τ, calculados <b>después</b>. No se usaron para decidir.</p></div>
-  </div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>9 / 13</span></div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow">10 · Tarea por tarea</div>
-  <h1>B solo se activó una vez, y no en los fallos</h1>
-  
-  
-  <div class="card" style="margin-top:18px; padding:6px 22px"><table style="font-size:16.5px">
-    <tr><th>tarea</th><th>episodio</th><th class="n">s_max</th><th class="n">A</th><th class="n">B</th><th class="n">¿verifica?</th><th class="n">llamadas A / B</th></tr><tr><td><b>T01</b></td><td>COVID-19, SPY</td><td class="n">−2,50</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">sí</td><td class="n">2 / 8</td></tr><tr><td><b>T02</b></td><td>quiebra de SVB, SPY</td><td class="n">1,26</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">—</td><td class="n">2 / 2</td></tr><tr><td><b>T03</b></td><td>carry trade, SPY</td><td class="n">0,33</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">—</td><td class="n">2 / 2</td></tr><tr><td><b>T04</b> ·<i> difícil</i></td><td>tasas 2022, IWM</td><td class="n">−0,21</td><td class="n"><b style="color:var(--high)">✗</b></td><td class="n"><b style="color:var(--high)">✗</b></td><td class="n">—</td><td class="n">2 / 2</td></tr><tr><td><b>T05</b></td><td>aranceles 2025, SPY</td><td class="n">−1,02</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">—</td><td class="n">2 / 2</td></tr><tr><td><b>T06</b></td><td>periodo tranquilo, GLD</td><td class="n">−3,78</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">—</td><td class="n">2 / 2</td></tr><tr><td><b>T07</b></td><td>SPY frente a IWM (SVB)</td><td class="n">3,35</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">—</td><td class="n">3 / 3</td></tr><tr><td><b>T08</b> ·<i> difícil</i></td><td>récord del VIX, SPY</td><td class="n">1,29</td><td class="n"><b style="color:var(--high)">✗</b></td><td class="n"><b style="color:var(--high)">✗</b></td><td class="n">—</td><td class="n">2 / 2</td></tr><tr><td><b>T13</b></td><td>ETF sin datos</td><td class="n">3,87</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">—</td><td class="n">2 / 2</td></tr><tr><td><b>T15</b> ·<i> difícil</i></td><td>afirmación falsa, KO</td><td class="n">1,34</td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n"><b style="color:var(--low)">✓</b></td><td class="n">—</td><td class="n">2 / 2</td></tr>
-  </table></div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>10 / 13</span></div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow">11 · Por qué B no ayudó</div>
-  <h1>Los fallos de A tienen alta confianza: el disparador no los ve</h1>
-  
-  
-  <div class="row" style="margin-top:18px; align-items:stretch; gap:20px">
-    <div style="flex:1.5"><div class="card" style="padding:14px 18px"><img class="fig" src="fig/fig_trigger.png" style="max-height:440px; width:auto; max-width:100%; display:block; margin:0 auto"></div></div>
-    <div class="card" style="flex:.6; padding:22px 22px">
-      <p style="font-size:18px"><b>Cada punto</b> es una tarea; el eje x es su s_max.</p>
-      <p style="font-size:18px; margin-top:8px"><b style="color:#257de0">●</b> acierta A · <b style="color:#f47230">✗</b> falla A</p>
-      <p style="font-size:18px; margin-top:8px"><b>Línea punteada</b>: τ = −2. B solo verifica a su izquierda.</p>
-      <p style="font-size:18px; margin-top:8px">T04 y T08 quedan a la derecha: <b>seguros y equivocados</b>.</p></div>
-  </div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>11 / 13</span></div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow">12 · Dos tareas analizadas</div>
-  <h1>Desfavorable: T01. Favorable: no hubo en la prueba</h1>
-  
-  
-  <div class="row" style="margin-top:28px; align-items:stretch; gap:22px">
-    <div class="card" style="flex:1; padding:26px 28px"><span class="chip high">desfavorable · T01 (COVID)</span>
-      <p style="margin-top:14px">Única activación (s_max = −2,50). 6 inferencias, ≈ 10 s frente a 2 s.</p>
-      <p style="margin-top:8px">Cita D06-P06, del artículo del VIX, en lugar de D18-P07. Acierta igual, pero <b>1 de 3 citas</b> es del episodio, frente a 2 de 3 en A.</p></div>
-    <div class="card" style="flex:1; padding:26px 28px"><span class="chip low">favorable · no existe</span>
-      <p style="margin-top:14px">T04 (s_max = −0,21): el recuperador trae SVB para una pregunta de 2022. T08: ningún passage visto es la referencia.</p>
-      <p style="margin-top:8px"><i>Diagnóstico posterior:</i> con τ = 0 Qwen pone primero D02-P02 (0,66) y arregla T04: 9/10 con 3,8 llamadas.</p></div>
-  </div>
-  <div class="note" style="margin-top:24px">El verificador sirve en T04; lo que falla es <b>la señal que lo dispara</b>.</div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>12 / 13</span></div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow">13 · Decisión y conclusiones</div>
-  <h1>Se conserva A; la próxima mejora es la señal de dificultad</h1>
-  
-  
-  <div class="row" style="margin-top:30px; align-items:stretch; gap:20px">
-    <div class="card" style="flex:1; padding:26px 26px"><div class="tag">decisión</div><p style="margin-top:12px">A: mismo éxito, menor costo, citas más precisas. Hipótesis <b>refutada</b> en 10 tareas, sin generalizar.</p></div>
-    <div class="card" style="flex:1; padding:26px 26px"><div class="tag">semanas 11 y 12</div><p style="margin-top:12px">S12: cómputo en inferencia según la dificultad y calibrar sin etiquetas de prueba. S11: un verificador débil es un punto de falla.</p></div>
-    <div class="card" style="flex:1; padding:26px 26px"><div class="tag">siguiente hipótesis</div><p style="margin-top:12px">Disparar cuando el episodio de la pregunta (año o evento) no coincide con el de los documentos.</p></div>
-  </div>
-  <div class="note" style="margin-top:26px; font-size:19px">Fuente primaria: Snell, Lee, Xu y Kumar (2024), <i>Scaling LLM Test-Time Compute Optimally</i>, arXiv:2408.03314. Uso de IA declarado en el README.</div>
-  <div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>13 / 13</span></div>
+<div class="row" style="margin-top:44px; align-items:stretch; gap:20px">
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">decisión</div><p style="margin-top:14px">A acierta lo mismo, cuesta menos y cita mejor.</p></div>
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">lo que aprendí</div><p style="margin-top:14px">Gastar más cómputo solo sirve si sé reconocer los casos difíciles.</p></div>
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">siguiente paso</div><p style="margin-top:14px">Revisar cuando el año o el evento del documento no coincidan con la pregunta.</p></div></div>
+<div class="note" style="margin-top:44px; font-size:19px">Fuente: Snell et al. (2024), <i>Scaling LLM Test-Time Compute Optimally</i>, arXiv:2408.03314. Son 10 tareas: no generalizo.</div>
+<div class="foot"><span>CC0F4 · Práctica calificada 4 · Pedro Lautaro Quispe Ballesteros</span><span>6 / 6</span></div>
 </section>
 </body>
 </html>
