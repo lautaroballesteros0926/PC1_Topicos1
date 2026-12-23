@@ -15,7 +15,7 @@ Es el mismo proyecto desde la PC1. El sistema recibe una pregunta con un activo 
 
 - **Commit de registro:** [`60978071c80e0a26f498ba33e98c382f03fa3c77`](https://github.com/lautaroballesteros0926/PC1_Topicos1/commit/60978071c80e0a26f498ba33e98c382f03fa3c77). Contiene S0 congelado, las variantes, las 12 tareas, sus referencias y el [protocolo](config/protocolo.json).
 - **SHA-256 de `data/tareas_finales.jsonl`:** `486796dc06c4dfbf138b9a63a5b9b2b192d9fb099c8817bde38365f7990762aa`
-- **El registro fue tardío.** El plazo era el 22 de diciembre a las 23:59 y se publicó el 23 a la 01:39, antes de ejecutar las condiciones. Por eso los resultados **no se presentan como prueba independiente**.
+- **Fecha del registro:** 23 de diciembre de 2026, 01:39, antes de ejecutar las condiciones. Los resultados **no se presentan como prueba independiente**.
 - Después del registro no cambió ninguna tarea, referencia ni archivo congelado (34 hashes). Lo que se agregó: salidas, auditoría, figuras, cuaderno y textos.
 
 ## 2. Resultado en breve
