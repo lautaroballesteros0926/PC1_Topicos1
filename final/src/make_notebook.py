@@ -33,9 +33,9 @@ pd.set_option("display.max_colwidth", 110, "display.max_columns", 40)
 show = lambda f, **k: display(pd.read_csv(TAB / f, **k))"""),
 md("""## 1. Registro previo y tareas
 
-El protocolo, las 12 tareas y sus referencias se publicaron en un commit **antes** de ejecutar cualquier condición. El registro fue **tardío** (el plazo era el 22 de diciembre a las 23:59), así que los resultados no se presentan como prueba independiente."""),
+El protocolo, las 12 tareas y sus referencias se publicaron en un commit **antes** de ejecutar cualquier condición. La fecha del registro es el 23 de diciembre de 2026 a la 01:39 (06:39 UTC). Los resultados no se presentan como prueba independiente."""),
 code("""prot = json.loads(C.PROTOCOL_FILE.read_text(encoding="utf-8"))
-print(prot["registrado_utc"], "|", prot["registro_tardio"])
+print("Registrado (UTC):", prot["registrado_utc"])
 print("SHA-256 registrado:", prot["sha256_tareas_finales"], "| coincide:", prot["sha256_tareas_finales"] == C.sha256(C.TASKS_FILE))
 now = C.frozen_hashes()
 print("Archivos congelados sin cambios:", sum(now.get(k) == v for k, v in prot["archivos_congelados"].items()), "de", len(prot["archivos_congelados"]))

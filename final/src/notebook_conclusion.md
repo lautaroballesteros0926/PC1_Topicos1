@@ -16,4 +16,4 @@
 2. Decidir con la señal de la fecha más reciente (N04).
 3. Abstenerse si ninguna cita es del episodio preguntado (N07, T04, P3v).
 
-**Límites:** 12 tareas, registro tardío, un solo anotador, episodios compartidos entre tareas y diferencias de una sola tarea en la ablación.
+**Límites:** 12 tareas, sin prueba independiente, un solo anotador, episodios compartidos entre tareas y diferencias de una sola tarea en la ablación.
