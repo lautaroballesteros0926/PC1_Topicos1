@@ -1,0 +1,233 @@
+{
+ "commit": "60978071c80e0a26f498ba33e98c382f03fa3c77",
+ "seed": 42,
+ "started_utc": "2026-12-23T06:40:45+00:00",
+ "answer": {
+  "decision": "abstain",
+  "ticker": null,
+  "as_of": null,
+  "severity": null,
+  "evidence_ids": [],
+  "memory_ids": [],
+  "rationale": "signal tool failed (date_not_trading_day); no supported decision"
+ },
+ "answer_text": null,
+ "stop_reason": "ABSTAIN",
+ "stop_detail": "",
+ "seen_passages": [
+  "D05-P03",
+  "D05-P04",
+  "D05-P05",
+  "D17-P04",
+  "D17-P05",
+  "D05-P12"
+ ],
+ "signals": [],
+ "trace": [
+  {
+   "task_id": "N08",
+   "step": 1,
+   "selected_tool": "search_evidence",
+   "arguments": {
+    "query": "Issue the market-risk alert for small caps (IWM) at the close of 2025-04-18 and cite evidence of the tariff sell-off.",
+    "top_k": 3
+   },
+   "reason": "plan step 1: retrieve evidence for the question",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 1669.3,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 1669.3,
+   "observation": {
+    "passage_ids": [
+     "D05-P03",
+     "D05-P04",
+     "D05-P05",
+     "D17-P04",
+     "D17-P05",
+     "D05-P12"
+    ]
+   }
+  },
+  {
+   "task_id": "N08",
+   "step": 2,
+   "selected_tool": "compute_signal",
+   "arguments": {
+    "ticker": "IWM",
+    "as_of": "2025-04-18"
+   },
+   "reason": "plan step 2: compute the requested signal",
+   "decision_status": "accepted",
+   "observation_status": "error",
+   "state_updated": false,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 17.7,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 17.7,
+   "observation": {
+    "status": "error",
+    "tool": "compute_signal",
+    "kind": "domain",
+    "code": "date_not_trading_day",
+    "retryable": false,
+    "attempts": 1
+   }
+  },
+  {
+   "task_id": "N08",
+   "step": 3,
+   "selected_tool": "finish",
+   "arguments": {
+    "decision": "abstain",
+    "evidence_ids": [],
+    "rationale": "signal tool failed (date_not_trading_day); no supported decision"
+   },
+   "reason": "rule: tool error -> abstain",
+   "decision_status": "accepted",
+   "observation_status": "final",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 0.0,
+   "raw_output": null,
+   "stop_reason": "ABSTAIN"
+  }
+ ],
+ "tool_errors": 1,
+ "rankings": {
+  "Issue the market-risk alert for small caps (IWM) at the close of 2025-04-18 and cite evidence of the tariff sell-off.": [
+   {
+    "chunk_id": "D05-C02",
+    "passage_ids": [
+     "D05-P03",
+     "D05-P04",
+     "D05-P05"
+    ],
+    "score": -3.0109
+   },
+   {
+    "chunk_id": "D17-C04",
+    "passage_ids": [
+     "D17-P04",
+     "D17-P05"
+    ],
+    "score": -5.648
+   },
+   {
+    "chunk_id": "D05-C08",
+    "passage_ids": [
+     "D05-P12",
+     "D05-P13",
+     "D05-P14"
+    ],
+    "score": -6.6504
+   },
+   {
+    "chunk_id": "D05-C04",
+    "passage_ids": [
+     "D05-P06",
+     "D05-P07",
+     "D05-P08"
+    ],
+    "score": -6.7652
+   },
+   {
+    "chunk_id": "D10-C01",
+    "passage_ids": [
+     "D10-P01",
+     "D10-P02"
+    ],
+    "score": -7.2225
+   },
+   {
+    "chunk_id": "D10-C02",
+    "passage_ids": [
+     "D10-P02",
+     "D10-P03"
+    ],
+    "score": -7.2951
+   },
+   {
+    "chunk_id": "D15-C01",
+    "passage_ids": [
+     "D15-P01",
+     "D15-P02",
+     "D15-P03"
+    ],
+    "score": -7.7118
+   },
+   {
+    "chunk_id": "D12-C01",
+    "passage_ids": [
+     "D12-P01",
+     "D12-P02",
+     "D12-P03"
+    ],
+    "score": -8.1635
+   },
+   {
+    "chunk_id": "D18-C01",
+    "passage_ids": [
+     "D18-P01",
+     "D18-P02"
+    ],
+    "score": -8.202
+   },
+   {
+    "chunk_id": "D20-C05",
+    "passage_ids": [
+     "D20-P05"
+    ],
+    "score": -9.672
+   }
+  ]
+ },
+ "counters": {
+  "tool_calls": 2,
+  "llm_calls": 0,
+  "prompt_tokens": 0,
+  "output_tokens": 0,
+  "retriever_queries": 1,
+  "reranker_pairs": 10
+ },
+ "latency_ms": 1687.4,
+ "task_id": "N08",
+ "condition": "S0",
+ "input": {
+  "question": "Issue the market-risk alert for small caps (IWM) at the close of 2025-04-18 and cite evidence of the tariff sell-off.",
+  "signal_requests": [
+   {
+    "ticker": "IWM",
+    "as_of": "2025-04-18"
+   }
+  ]
+ },
+ "retrieval_stage_ms": [
+  {
+   "dense_ms": 87.87,
+   "bm25_ms": 0.38,
+   "rrf_ms": 0.03,
+   "reranker_ms": 1579.85,
+   "total_ms": 1668.13
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "commit": "60978071c80e0a26f498ba33e98c382f03fa3c77",
+ "seed": 42,
+ "started_utc": "2026-12-23T06:41:10+00:00",
+ "answer": {
+  "decision": "abstain",
+  "ticker": null,
+  "as_of": null,
+  "severity": null,
+  "evidence_ids": [],
+  "memory_ids": [],
+  "rationale": "signal tool failed (ticker_not_supported); no supported decision"
+ },
+ "answer_text": null,
+ "stop_reason": "ABSTAIN",
+ "stop_detail": "",
+ "seen_passages": [
+  "D20-P01",
+  "D20-P02",
+  "D20-P03"
+ ],
+ "signals": [],
+ "trace": [
+  {
+   "task_id": "T13",
+   "step": 1,
+   "selected_tool": "search_evidence",
+   "arguments": {
+    "query": "How did Peruvian stocks react to the August 2024 carry trade unwind? Issue an alert for the Peruvian ETF EPU on 2024-08-05.",
+    "top_k": 3
+   },
+   "reason": "plan step 1: retrieve evidence for the question",
+   "decision_status": "accepted",
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 1754.5,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 1754.5,
+   "observation": {
+    "passage_ids": [
+     "D20-P01",
+     "D20-P02",
+     "D20-P03"
+    ]
+   }
+  },
+  {
+   "task_id": "T13",
+   "step": 2,
+   "selected_tool": "compute_signal",
+   "arguments": {
+    "ticker": "EPU",
+    "as_of": "2024-08-05"
+   },
+   "reason": "plan step 2: compute the requested signal",
+   "decision_status": "accepted",
+   "observation_status": "error",
+   "state_updated": false,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 0.7,
+   "raw_output": null,
+   "stop_reason": null,
+   "tool_latency_ms": 0.7,
+   "observation": {
+    "status": "error",
+    "tool": "compute_signal",
+    "kind": "domain",
+    "code": "ticker_not_supported",
+    "retryable": false,
+    "attempts": 1
+   }
+  },
+  {
+   "task_id": "T13",
+   "step": 3,
+   "selected_tool": "finish",
+   "arguments": {
+    "decision": "abstain",
+    "evidence_ids": [],
+    "rationale": "signal tool failed (ticker_not_supported); no supported decision"
+   },
+   "reason": "rule: tool error -> abstain",
+   "decision_status": "accepted",
+   "observation_status": "final",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "context_tokens": 0,
+   "memory_tokens": 0,
+   "latency_ms": 0.0,
+   "raw_output": null,
+   "stop_reason": "ABSTAIN"
+  }
+ ],
+ "tool_errors": 1,
+ "rankings": {
+  "How did Peruvian stocks react to the August 2024 carry trade unwind? Issue an alert for the Peruvian ETF EPU on 2024-08-05.": [
+   {
+    "chunk_id": "D20-C01",
+    "passage_ids": [
+     "D20-P01",
+     "D20-P02"
+    ],
+    "score": 3.8678
+   },
+   {
+    "chunk_id": "D20-C02",
+    "passage_ids": [
+     "D20-P02",
+     "D20-P03"
+    ],
+    "score": 2.9
+   },
+   {
+    "chunk_id": "D20-C03",
+    "passage_ids": [
+     "D20-P03"
+    ],
+    "score": 1.4993
+   },
+   {
+    "chunk_id": "D20-C08",
+    "passage_ids": [
+     "D20-P08",
+     "D20-P09"
+    ],
+    "score": 0.0816
+   },
+   {
+    "chunk_id": "D20-C05",
+    "passage_ids": [
+     "D20-P05"
+    ],
+    "score": 0.0805
+   },
+   {
+    "chunk_id": "D21-C01",
+    "passage_ids": [
+     "D21-P01",
+     "D21-P02"
+    ],
+    "score": -2.0833
+   },
+   {
+    "chunk_id": "D05-C02",
+    "passage_ids": [
+     "D05-P03",
+     "D05-P04",
+     "D05-P05"
+    ],
+    "score": -3.0083
+   },
+   {
+    "chunk_id": "D03-C04",
+    "passage_ids": [
+     "D03-P04",
+     "D03-P05"
+    ],
+    "score": -3.2955
+   },
+   {
+    "chunk_id": "D06-C03",
+    "passage_ids": [
+     "D06-P06",
+     "D06-P07",
+     "D06-P08",
+     "D06-P09"
+    ],
+    "score": -4.6791
+   },
+   {
+    "chunk_id": "D21-C02",
+    "passage_ids": [
+     "D21-P02"
+    ],
+    "score": -5.0636
+   }
+  ]
+ },
+ "counters": {
+  "tool_calls": 2,
+  "llm_calls": 0,
+  "prompt_tokens": 0,
+  "output_tokens": 0,
+  "retriever_queries": 1,
+  "reranker_pairs": 10
+ },
+ "latency_ms": 1755.5,
+ "task_id": "T13",
+ "condition": "A2",
+ "input": {
+  "question": "How did Peruvian stocks react to the August 2024 carry trade unwind? Issue an alert for the Peruvian ETF EPU on 2024-08-05.",
+  "signal_requests": [
+   {
+    "ticker": "EPU",
+    "as_of": "2024-08-05"
+   }
+  ]
+ },
+ "retrieval_stage_ms": [
+  {
+   "dense_ms": 83.96,
+   "bm25_ms": 0.0,
+   "rrf_ms": 0.0,
+   "reranker_ms": 1669.6,
+   "total_ms": 1753.57
+  }
+ ]
+}

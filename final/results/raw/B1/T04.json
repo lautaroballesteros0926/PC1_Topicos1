@@ -1,0 +1,146 @@
+{
+ "commit": "60978071c80e0a26f498ba33e98c382f03fa3c77",
+ "seed": 42,
+ "started_utc": "2026-12-23T06:49:48+00:00",
+ "answer": {
+  "decision": "abstain",
+  "severity": "low",
+  "evidence_ids": [
+   "D02-P01",
+   "D02-P02"
+  ]
+ },
+ "answer_text": "DECISION: ABSTAIN; SEVERITY: low\nPASSAGE_ID: [D02-P01] [D02-P02]\nINSUFFICIENT EVIDENCE",
+ "stop_reason": "EOS",
+ "stop_detail": "",
+ "seen_passages": [
+  "D17-P03",
+  "D17-P04",
+  "D03-P04",
+  "D03-P05",
+  "D02-P01",
+  "D02-P02"
+ ],
+ "signals": [],
+ "trace": [
+  {
+   "rendered_prompt": "<|im_start|>system\nYou are a careful analyst assistant. Answer using ONLY the evidence passages provided in the user message. Cite the passage IDs you rely on in square brackets, for example [D01-P05]. If the passages do not contain the information needed to answer, reply exactly: INSUFFICIENT EVIDENCE. Do not use outside knowledge and do not invent numbers or dates.<|im_end|>\n<|im_start|>user\nEVIDENCE\n[D17-P03] Governance and controls: \"Deficient-1,\" a rating that is less than satisfactory. Supervisors had told SVBFG that \"governance and risk-management practices are below supervisory expectations\" and that its \"risk-management program is not effective\" when three supervisory findings were issued in May 2022.11 Liquidity: \"Conditionally Meets Expectations (CME),\" a satisfactory rating. Supervisors had informed SVBFG that its \"liquidity risk management practices are below supervisory expectations\" and identified foundational shortcomings in key areas as part of the issuance of six supervisory findings in November 2021.12 Capital: \"Broadly Meets Expectations (BME),\" a satisfactory rating that is the highest rating in the LFI rating system. Supervisors later informed SVBFG that \"interest rate risk (IRR) simulations are not reliable and require improvements...calling into question the reliability of IRR modeling and the effectiveness of risk-management practices\" when one supervisory finding was issued in November 2022.13\n\n[D17-P04] A review of the supervisory record shows that supervisory judgments were not always appropri- ate given the observed weaknesses of SVBFG (see the \"Federal Reserve Supervision\" section and the \"Supervision of SVBFG by Critical Risk Areas\" section). In particular, SVBFG was rated as \"Satisfactory-2\" in all categories when it shifted from the RBO portfolio to the LFBO port- folio in 2021. Liquidity at SVB was rated \"Strong-1\" in May 2021 and then \"Satisfactory-2\" in August 2022.\n\n[D03-P04] At the end of 2022, the bank had a $117 billion bond portfolio, divided into a $91.3 billion held-to-maturity portfolio (meaning it was not marked to market and profits or losses would not be realized until maturity) and a $26 billion available-for-sale portfolio (which as the name implies was marked to market). At that point in time, its marked-to-market unrealized losses for securities held to maturity exceeded $15 billion.  The bank did not hedge against interest rate risk on that part of its bond portfolio, apparently for the same reason that most banks do not: the hedge itself would bounce around with the market, while the point of holding bonds to maturity is to hold them at par.  Most banks minimize interest rate risk in their held-to-maturity portfolios by buying shorter-term bonds.  The bank did hedge against interest rate risk on its available-for-sale portfolio by building up a portfolio of $15.2 billion of interest rate swaps by the end of 2021.\n\n[D03-P05] At the same time, startup companies withdrew deposits from the bank to fund their operations as private financing became harder to come by. A series of layoffs in the technology sector that began in 2022 also caused depositors to draw down their savings. During the first half of 2022, the bank realized $517 million in gains by unwinding $11 billion of its interest rate swaps on its available-for-sale bond portfolio.  By the end of the year, it had only $563 million in swaps protecting that portfolio. In early 2023, to raise needed cash to fund withdrawals, the bank sold all of its available-for-sale securities, realizing a $1.8 billion loss. The bank was criticized for timing its announcement shortly after Silvergate Bank, which catered to cryptocurrency users, started winding down its operations, and for not lining up private funding ahead of the announcement.\n\n[D02-P01] The 2022 stock market decline was a bear market that included the decline of several stock market indices worldwide between January and October 2022. The decline was due to the highest inflation readings as part of the 2021–2023 inflation surge and the resulting increases in interest rates, combined with the worst year for the bond market since  1994 with fears of a global recession due to a decline in economic indicators and an inverted yield curve, exacerbated by supply chain disruptions due to the Russian invasion of Ukraine and uncertainty over the long-term effects of the COVID-19 pandemic on the economy.\n\n[D02-P02] In 2021, many central banks undertook a zero interest rate policy, assuming the rise in inflation to be \"temporary\" or \"transitory\". In 2022, when inflation readings were much higher and stickier than originally expected, central banks rapidly tightened policy and reduced market liquidity. The Federal Reserve raised interest rates 11 times starting in March 2022, resulting in the highest nominal interest rates since the 2000s. It also reintroduced a policy of quantitative tightening in June 2022. The European Central Bank raised rates 10 consecutive times during the same period.\n\nQUESTION\nShould a market-risk alert be issued for small caps (IWM) on 2022-06-13, amid the 2022 interest rate increases and market decline? Support it with evidence. Begin your answer with one line in this format: DECISION: ALERT, NO_ALERT or ABSTAIN; SEVERITY: low, medium or high. Then justify it.\n\nINSTRUCTIONS\nAnswer in at most 3 sentences. After each statement, put the IDs of the passages that support it in square brackets. If the evidence is not enough to answer, reply exactly: INSUFFICIENT EVIDENCE.<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ],
+ "tool_errors": 0,
+ "rankings": {
+  "Should a market-risk alert be issued for small caps (IWM) on 2022-06-13, amid the 2022 interest rate increases and market decline? Support it with evidence.": [
+   {
+    "chunk_id": "D17-C03",
+    "passage_ids": [
+     "D17-P03",
+     "D17-P04"
+    ],
+    "score": -0.2088
+   },
+   {
+    "chunk_id": "D03-C04",
+    "passage_ids": [
+     "D03-P04",
+     "D03-P05"
+    ],
+    "score": -2.0657
+   },
+   {
+    "chunk_id": "D02-C01",
+    "passage_ids": [
+     "D02-P01",
+     "D02-P02"
+    ],
+    "score": -2.1111
+   },
+   {
+    "chunk_id": "D03-C03",
+    "passage_ids": [
+     "D03-P03",
+     "D03-P04"
+    ],
+    "score": -2.5427
+   },
+   {
+    "chunk_id": "D02-C02",
+    "passage_ids": [
+     "D02-P02",
+     "D02-P03",
+     "D02-P04"
+    ],
+    "score": -3.6481
+   },
+   {
+    "chunk_id": "D04-C01",
+    "passage_ids": [
+     "D04-P01",
+     "D04-P02"
+    ],
+    "score": -3.9134
+   },
+   {
+    "chunk_id": "D02-C03",
+    "passage_ids": [
+     "D02-P04",
+     "D02-P05"
+    ],
+    "score": -4.5538
+   },
+   {
+    "chunk_id": "D10-C02",
+    "passage_ids": [
+     "D10-P02",
+     "D10-P03"
+    ],
+    "score": -5.854
+   },
+   {
+    "chunk_id": "D12-C01",
+    "passage_ids": [
+     "D12-P01",
+     "D12-P02",
+     "D12-P03"
+    ],
+    "score": -7.2156
+   },
+   {
+    "chunk_id": "D18-C01",
+    "passage_ids": [
+     "D18-P01",
+     "D18-P02"
+    ],
+    "score": -7.3926
+   }
+  ]
+ },
+ "counters": {
+  "tool_calls": 1,
+  "llm_calls": 1,
+  "prompt_tokens": 1283,
+  "output_tokens": 40,
+  "retriever_queries": 1,
+  "reranker_pairs": 10
+ },
+ "latency_ms": 14271.9,
+ "task_id": "T04",
+ "condition": "B1",
+ "input": {
+  "question": "Should a market-risk alert be issued for small caps (IWM) on 2022-06-13, amid the 2022 interest rate increases and market decline? Support it with evidence.",
+  "signal_requests": [
+   {
+    "ticker": "IWM",
+    "as_of": "2022-06-13"
+   }
+  ]
+ },
+ "retrieval_stage_ms": [
+  {
+   "dense_ms": 35.81,
+   "bm25_ms": 0.9,
+   "rrf_ms": 0.05,
+   "reranker_ms": 1696.25,
+   "total_ms": 1733.01
+  }
+ ]
+}

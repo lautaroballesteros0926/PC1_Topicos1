@@ -1,0 +1,28 @@
+{
+ "ejecucion": [
+  "determinismo_3"
+ ],
+ "commit": "60978071c80e0a26f498ba33e98c382f03fa3c77",
+ "finished_utc": "2026-12-23T06:42:20+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+ "torch": "2.14.1+cpu",
+ "torch_threads": 8,
+ "transformers": "5.21.0",
+ "sentence_transformers": "5.7.0",
+ "faiss": "1.15.1",
+ "llm": "Qwen/Qwen2.5-0.5B-Instruct",
+ "llm_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "cuantizacion": "ninguna (float32, CPU)",
+ "modelos_en_cache": {
+  "intfloat/multilingual-e5-small": [
+   "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  ],
+  "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": [
+   "1427fd652930e4ba29e8149678df786c240d8825"
+  ],
+  "Qwen/Qwen2.5-0.5B-Instruct": [
+   "7ae557604adf67be50417f59c2c2f167def9a775"
+  ]
+ }
+}
