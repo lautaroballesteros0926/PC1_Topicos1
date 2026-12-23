@@ -1,0 +1,4 @@
+# bytes originales: el SHA-256 registrado debe coincidir en cualquier sistema
+data/** -text
+config/** -text
+results/raw/** -text

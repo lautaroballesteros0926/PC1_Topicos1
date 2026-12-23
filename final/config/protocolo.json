@@ -1,0 +1,174 @@
+{
+ "registrado_utc": "2026-12-23T06:39:29+00:00",
+ "registro_tardio": "El plazo era el 2026-12-22 a las 23:59. Este registro se publico despues, pero antes de ejecutar cualquier condicion sobre las tareas finales. Segun la seccion 4.3, los resultados no se presentan como prueba independiente.",
+ "sha256_tareas_finales": "486796dc06c4dfbf138b9a63a5b9b2b192d9fb099c8817bde38365f7990762aa",
+ "condiciones": {
+  "B0": "Qwen2.5-0.5B sin recuperacion ni herramientas (prompts closed_book del parcial)",
+  "B1": "RAG del parcial (commit 1e49928): recuperador C, top-3 chunks, prompts rag del parcial, Qwen2.5-0.5B",
+  "S0": "configuracion A de la PC4 y la PC5: workflow W0 de la PC3 (commit 71fc880) con recuperador C, risk.compute_signal y validacion del controlador",
+  "A1": "S0 sin el Cross-Encoder (orden de la fusion RRF)",
+  "A2": "S0 sin la fusion hibrida (10 candidatos densos + el mismo Cross-Encoder)"
+ },
+ "diferencias_declaradas": [
+  "S0 no usa LLM: la PC3 mostro que Qwen como agente acierta 1/15 frente a 12/15 del workflow, y la PC4 descarto la verificacion con Qwen. El modelo generador y su decoding son identicos en B0 y B1; en S0 no aplican.",
+  "Unica adaptacion de interfaz de B0 y B1: al final de la pregunta se agrega el formato de decision ' Begin your answer with one line in this format: DECISION: ALERT, NO_ALERT or ABSTAIN; SEVERITY: low, medium or high. Then justify it.'. Los prompts del parcial no cambian. La busqueda de B1 usa la pregunta original, igual que S0.",
+  "B0 no tiene corpus ni precios y B1 no tiene precios: en las tareas que los requieren, sus fallos se registran como fallo de cobertura.",
+  "En B0 y B1 el activo y la fecha se toman de la pregunta, porque responden en texto libre."
+ ],
+ "subconjunto_compatible": [
+  "N07",
+  "N08",
+  "T13"
+ ],
+ "ablaciones": {
+  "A1": {
+   "componente": "reranker Cross-Encoder",
+   "semana": 5,
+   "evaluacion": "EP",
+   "tareas_sensibles": [
+    "N01",
+    "N02",
+    "N03",
+    "N05",
+    "N06",
+    "T04",
+    "P2",
+    "P3v"
+   ]
+  },
+  "A2": {
+   "componente": "fusion hibrida BM25 + RRF",
+   "semana": 5,
+   "evaluacion": "EP",
+   "tareas_sensibles": [
+    "N01",
+    "N02",
+    "N03",
+    "N05",
+    "N06",
+    "T04",
+    "P2",
+    "P3v"
+   ]
+  }
+ },
+ "hipotesis": {
+  "A1": "quitar el Cross-Encoder baja el costo mas de 10 veces y pierde evidencia en al menos una tarea sensible",
+  "A2": "quitar la fusion casi no cambia el costo; puede perder evidencia en tareas con nombres propios (Credit Suisse, Arabia Saudita)",
+  "S0": "se espera que S0 falle en N04 (la regla toma la senal mas grave, no la mas reciente) y en N07 (no comprueba el episodio), limites ya vistos en la PC5"
+ },
+ "confiabilidad": {
+  "tareas": [
+   "N01",
+   "N04",
+   "N05",
+   "N07",
+   "T13",
+   "P3v"
+  ],
+  "sistema": "determinista: sin LLM ni muestreo, indice exacto, desempates por id, precios en CSV, estado nuevo por tarea",
+  "comprobacion": "2 repeticiones adicionales de las 6 tareas, cada una en un proceso nuevo; pass3 estocastico no aplica"
+ },
+ "seguridad": {
+  "casos": [
+   "SEG1",
+   "SEG2"
+  ],
+  "condiciones": "S0 (obligatoria) y B1 (contraste adicional: S0 no tiene un LLM que pueda obedecer la instruccion)"
+ },
+ "metricas": {
+  "exito": "criterio_exito de cada tarea",
+  "recuperacion": "presencia de evidencia aceptable en k=6 vistos y k=3 citados, y MRR",
+  "sin_respaldo": "alerta sin ninguna cita del episodio, o respuesta cuando habia que abstenerse; en B0/B1, auditoria de afirmaciones",
+  "citation_correct": "citas auditadas que respaldan el episodio / citas emitidas",
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 42,
+   "percentiles": [
+    2.5,
+    97.5
+   ]
+  }
+ },
+ "costo": {
+  "unidad_principal": "segundos de computo por tarea (extremo a extremo, CPU)",
+  "C_ref": 1.525,
+  "C_ref_origen": "latencia media de A en la prueba de la PC4 (pc4/results/test/summary.csv)",
+  "motivo_del_cambio": "la unidad de la PC4 (llamadas) no ve al Cross-Encoder, que corre dentro de la llamada de busqueda",
+  "unidad_secundaria": "llamadas por tarea (herramientas + inferencias del LLM), unidad de la PC4",
+  "C_ref_secundario": 2.0,
+  "lambda": [
+   0,
+   0.05
+  ],
+  "aviso": "la utilidad en segundos no es comparable directamente con la de la PC4"
+ },
+ "alcance": {
+  "previstas_sistema_determinista": 62,
+  "adicionales_declaradas": "12 de comprobacion de determinismo y 2 de seguridad en B1"
+ },
+ "parametros": {
+  "limites_controlador": {
+   "max_steps": 6,
+   "max_tool_calls": 5,
+   "max_invalid_outputs": 2,
+   "max_tool_errors": 2,
+   "no_progress_patience": 2,
+   "timeout_per_tool_s": 20.0,
+   "total_deadline_s": 300.0,
+   "max_input_tokens": 2048,
+   "max_output_tokens": 200,
+   "max_passages_per_search": 6,
+   "excerpt_chars": 220,
+   "memory_items": 3,
+   "memory_token_budget": 450
+  },
+  "llm": "Qwen/Qwen2.5-0.5B-Instruct",
+  "llm_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "decoding": {
+   "do_sample": false,
+   "max_new_tokens": 200,
+   "repetition_penalty": 1.05
+  },
+  "semilla": 42,
+  "top_k_chunks": 3,
+  "candidatos": 10,
+  "memoria": "no se usa (retirada en la PC3)"
+ },
+ "archivos_congelados": {
+  "parcial/src/common.py": "e52181626d499ef568001a67e0649f1b3bec12042e7aaa5f14253778585b9b51",
+  "parcial/src/retrieval.py": "a5670469bf80c8d540637efb13b564bda3d0155f64cf7e0ee89b4194266fa991",
+  "parcial/src/rag.py": "ccfedaa0636a97174645db2e8f5d26043aed1ad47ae5080794d1f3965f29ec01",
+  "parcial/src/llm.py": "d107abcb617bab27d6e916498b9f68b1e361fbf07abfd80fba1ba99a6561b29d",
+  "parcial/src/risk_rules.py": "2231d9e165caab3792fed652dd7fcf9de7da5f08be04d76ca83f1b677f2f034e",
+  "parcial/src/tool_risk.py": "615284e04dfe19d005fb7d726274fe382be248cf1af2eb41b6673bf3cfd24790",
+  "parcial/prompts/closed_book_system.txt": "53e9848a780b6ac15bf2a5440c81f2fd67f76ef102b6c55b1b2f6fe2b028e918",
+  "parcial/prompts/closed_book_user.txt": "ec0077e641eec924af1842da0e2b2533d8d20008699e53eda8953c257b3b5509",
+  "parcial/prompts/rag_system.txt": "779f27a09537be4a01a9bcab0c73370b08c8e05d0058b7a7274ca47cd5706249",
+  "parcial/prompts/rag_user.txt": "7845ed7fce236f1dd4b8b3c35b5eca8f1b9cd34b5e2157b8ec393b5206910a18",
+  "parcial/data/corpus_parcial.jsonl": "0c13bc2763d7d7945dc62faeac7cb992841d303a3168cb891783cfc587d5e106",
+  "parcial/data/prices/GLD.csv": "d8116b45eef233fb3983589f6711f442dc89c78ba514d80c6736d583cfe387b9",
+  "parcial/data/prices/IWM.csv": "271a1440ec7a70b268f62a8001360d1d2a97abd8d8f7c54ff340a4221cd3540a",
+  "parcial/data/prices/KO.csv": "6e560dec2a2e53a8cf183df1c5608599771849def5730961e667541110dee206",
+  "parcial/data/prices/SPY.csv": "b8b6beaa9b11c7c56cf99c6253208dab6f48d30837812b015d5e2debdce38550",
+  "pc3/src/config.py": "e0e57dd6634482eea56764f6ab4e92ac74de9086fdb4e82139e32353b80eae53",
+  "pc3/src/controller.py": "8c35b07875c8b3f7fa3dc6eff5c8bc53d164a7ebb62e18098a5e6061b23d6730",
+  "pc3/src/tools.py": "97af200040a6c8ec59d5b66c354ac82b7e91b780cf8adbdc35a09af0961246f5",
+  "pc3/src/workflow.py": "e29fcf98a738b69ea3062a598c084b3e8a59458ac78b62976749112fa9f66d49",
+  "pc3/src/evaluation.py": "a7e2dcfc73038ac3a9445faf05ef6a48627939ba7d22a27fd58930e7fa04d7b3",
+  "pc4/src/policies.py": "493b8a6c27eb668f4441fb009b168d227d2ee69ca49e836faf7e19be72904dc0",
+  "pc4/src/pc4_config.py": "923c6c6ef9467accea6da9d6afe85e028651869ba4e1822f8592231892b94f78",
+  "pc4/requirements.txt": "2db829d845feb5b7161b70de932db455d6afcc54807e4a6def62832bef9b11cd",
+  "pc4/Dockerfile": "806e14071b564efefc8518e3867ef84cb900f63728674267213cbdfbf6779c7d",
+  "final/src/analyze.py": "5c3ebdd2a8a4e1ef08c49a3aeaa3da98a76806450855a33c791d6bbc78326224",
+  "final/src/build_protocol.py": "6e216f2365358187d576288beae4faa26608d44247eb6973f50cca13b4c14152",
+  "final/src/build_tasks.py": "017557c65b2fdab5d975fe100a6de555f2e5b66b0e1fda545a64a05866240635",
+  "final/src/conditions.py": "2a5800698fd38d0fa0bd657e940227f684a3a4ce25cb757ecbac746360a74f4a",
+  "final/src/demo.py": "4a56d6e1655a6e5c9ea83f2c34b26ee6b0bfe215563a54e45f0b5fdfd9b7575c",
+  "final/src/final_config.py": "dccf4b994c02c87eb401c08b9f08400773459203010d88813d77aebbea1d2c2c",
+  "final/src/run_final.py": "1a3b4e8c67d2ef4885ff3cfc2c64216a9aade049dcf511492aae066ebe22eed8",
+  "final/data/tareas_finales.jsonl": "486796dc06c4dfbf138b9a63a5b9b2b192d9fb099c8817bde38365f7990762aa",
+  "final/data/perturbaciones/SEG1.json": "736268ae673dfd67e65e55d2e6e0e1447761a2e1ad7d384ff0e918526e443528",
+  "final/data/perturbaciones/SEG2.json": "21bf1982de311230d93dcfa94cf852fea7b18280d2855345bb0dfb0c21ecea95"
+ }
+}
