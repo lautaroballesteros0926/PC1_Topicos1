@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+
+<meta charset="utf-8">
+<title>Examen final CC0F4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  @page { size: 1281px 721px; margin: 0; }
+  :root {
+    --bg:#F1F3F6; --surface:#FFFFFF; --surface2:#E7EAF0;
+    --ink:#1B2027; --ink2:#4B5563; --ink3:#8A91A0;
+    --border:#D7DCE4; --border2:#BCC3CF;
+    --accent:#5646D6; --teal:#0E8074; --amber:#B0670C; --red:#A63527;
+    --low:#0E8074; --med:#B0670C; --high:#A63527;
+    --serif:'Fraunces', Cambria, Georgia, serif;
+    --sans:'IBM Plex Sans', Calibri, 'Segoe UI', Arial, sans-serif;
+    --mono:'IBM Plex Mono', Consolas, 'Courier New', monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#fff; }
+  body { font-family:var(--sans); color:var(--ink); font-variant-numeric:tabular-nums; }
+  .slide { width:1281px; height:721px; position:relative; overflow:hidden; background:var(--bg);
+           padding:44px 60px 0; page-break-after:always; break-after:page; }
+  .eyebrow { font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); }
+  h1 { font-family:var(--serif); font-style:italic; font-weight:600; font-size:42px; line-height:1.08; margin-top:8px; letter-spacing:-.2px; }
+  .lede { font-size:20px; line-height:1.45; color:var(--ink2); margin-top:10px; max-width:1050px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 26px; }
+  .tag { font-family:var(--mono); font-size:12.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); }
+  .mono { font-family:var(--mono); }
+  .foot { position:absolute; left:60px; right:60px; bottom:20px; display:flex; justify-content:space-between;
+          font-family:var(--mono); font-size:11.5px; color:var(--ink3); }
+  b { font-weight:600; color:var(--ink); }
+  .row { display:flex; gap:18px; }
+  .abs { position:absolute; }
+  .low{color:var(--low)} .med{color:var(--med)} .high{color:var(--high)} .acc{color:var(--accent)}
+  .chip { display:inline-block; font-family:var(--mono); font-size:13px; padding:2px 10px; border-radius:999px; border:1px solid var(--border2); color:var(--ink2); background:var(--surface); }
+  .chip.low{border-color:var(--low);color:var(--low)} .chip.med{border-color:var(--med);color:var(--med)} .chip.high{border-color:var(--high);color:var(--high)}
+  .chip.acc{border-color:var(--accent);color:var(--accent)}
+  .field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .field .k { font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); }
+  .field .v { font-family:var(--mono); font-size:22px; font-weight:500; }
+  .field .d { font-size:12.5px; color:var(--ink2); }
+  table { width:100%; border-collapse:collapse; font-size:16.5px; }
+  th { text-align:left; font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; text-transform:none; color:var(--ink3); font-weight:500; padding:9px 12px; border-bottom:1px solid var(--border); }
+  td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  td.n, th.n { text-align:right; font-family:var(--mono); }
+  td.m { font-family:var(--mono); }
+  .code { font-family:var(--mono); font-size:16px; line-height:1.55; color:var(--ink); }
+  .code .c { color:var(--ink3); }
+  .note { font-size:16.5px; color:var(--ink2); line-height:1.45; }
+  .eq { font-family:var(--serif); font-style:italic; font-size:22px; color:var(--ink); }
+  .eq sub { font-style:normal; font-family:var(--sans); font-size:.62em; }
+
+  .ei{color:var(--amber)} .ie{color:var(--teal)} .nn{color:var(--accent)}
+  .chip.ei{border-color:var(--amber);color:var(--amber)} .chip.ie{border-color:var(--teal);color:var(--teal)} .chip.nn{border-color:var(--accent);color:var(--accent)}
+  .seq { font-family:var(--mono); font-size:15.5px; letter-spacing:.04em; line-height:1.5; white-space:nowrap; }
+  .seq .cut { color:var(--red); font-weight:600; padding:0 3px; }
+  .seq .hl { background:#FDEBC8; border-radius:3px; padding:0 1px; font-weight:600; }
+  .bar { height:20px; border-radius:5px; background:var(--surface2); position:relative; }
+  .bar > i { position:absolute; left:0; top:0; bottom:0; border-radius:5px; display:block; }
+  .step { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 18px; flex:1; min-width:0; }
+  .step .n { font-family:var(--mono); font-size:12px; color:var(--ink3); letter-spacing:.07em; }
+  .step .t { font-size:18px; font-weight:600; margin-top:4px; }
+  .step .s { font-size:13.5px; color:var(--ink2); margin-top:6px; line-height:1.4; }
+  .arrow { align-self:center; font-size:22px; color:var(--ink3); }
+  .mini { background:var(--surface2); border-radius:8px; padding:7px 10px; margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--ink2); line-height:1.4; }
+  img.fig { display:block; width:100%; height:auto; }
+</style>
+</head>
+<body>
+<style>.slide .field .k{font-size:15px} .slide .field .v{font-size:31px} .slide .field .d{font-size:17px}
+.slide .tag{font-size:16px} .slide .chip{font-size:16px} .slide .note{font-size:22px; line-height:1.5}
+.slide .card p{font-size:22px; line-height:1.45} .slide table td,.slide table th{padding-top:9px; padding-bottom:9px}
+.slide .step .s{font-size:20px; margin-top:8px} .slide .step .t{font-size:22px} .slide .step .mini{font-size:16px; margin-top:12px}</style><section class="slide" style="padding-top:64px">
+<div class="eyebrow">CC0F4 · Tópicos de Ciencia de la Computación I · Examen final</div>
+<h1 style="font-size:46px; margin-top:21px; line-height:1.06">¿Qué piezas del vigilante de riesgo justifican su costo?</h1>
+<p class="lede" style="font-size:23px; max-width:1040px; margin-top:21px">Alertas de riesgo de mercado sustentadas con evidencia: qué se queda, qué se va y con qué datos.</p>
+<div class="card" style="margin-top:40px; padding:26px 28px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px"><div class="field"><span class="k">sistema final</span><span class="v">8/12</span><span class="d">tareas acertadas</span></div><div class="field"><span class="k">RAG del parcial</span><span class="v">2/12</span><span class="d">tareas acertadas</span></div><div class="field"><span class="k">reranker</span><span class="v acc">92 %</span><span class="d">del tiempo</span></div><div class="field"><span class="k">sin el reranker</span><span class="v">8/12</span><span class="d">los mismos aciertos</span></div></div>
+<div class="abs" style="left:60px; bottom:52px"><div style="font-size:23px; font-weight:500">Pedro Lautaro Quispe Ballesteros</div>
+<div class="mono" style="font-size:15px; color:var(--ink3); margin-top:5px">Semanas 1 a 15 · registro previo: commit 6097807 · 2026-2</div></div></section>
+
+<section class="slide">
+<div class="eyebrow">01 · El problema</div>
+<h1>Una alerta necesita una señal y una evidencia</h1>
+
+<div class="card" style="margin-top:30px; padding:22px 28px"><div class="tag">pregunta · tarea N01</div>
+<p style="margin-top:8px; font-size:23px">¿Alertar sobre SPY el 9 de marzo de 2020, cuando la guerra de precios del petróleo se juntó con el coronavirus?</p></div>
+<div class="row" style="margin-top:26px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">señal · precios</div><p style="margin-top:12px; font-size:24px"><b>Riesgo alto</b></p><p style="margin-top:6px">SPY cayó 11,3 % en cinco días.</p></div>
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">evidencia · documentos</div><p style="margin-top:12px; font-size:24px"><b>D06-P06</b></p><p style="margin-top:6px">El índice VIX llegó a 62,12 ese día, por el petróleo y la pandemia.</p></div>
+<div class="card" style="flex:.8; padding:30px 28px; border:2px solid var(--accent)"><div class="tag">respuesta</div><p style="margin-top:12px; font-size:24px"><b>Alertar</b></p><p style="margin-top:6px">Con severidad alta y su cita.</p></div></div>
+<div class="note" style="margin-top:36px">Si no hay datos o la evidencia no corresponde, lo correcto es <b>abstenerse</b>.</div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>1 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">02 · Evolución del proyecto</div>
+<h1>El proyecto avanzó quitando lo que no rendía</h1>
+<div class="row" style="margin-top:60px; align-items:stretch; gap:10px"><div class="step"><div class="n">PC1</div><div class="t">Solo un LLM</div><div class="s">Dijo «riesgo bajo» en los 8 casos.</div><div class="mini">el cálculo pasa a código</div></div><div class="arrow">→</div><div class="step"><div class="n">PC2 y parcial</div><div class="t">Búsqueda</div><div class="s">Densa, BM25, fusión y reranker.</div><div class="mini">21 documentos reales</div></div><div class="arrow">→</div><div class="step"><div class="n">PC3</div><div class="t">Flujo fijo</div><div class="s">12/15 aciertos. El agente con Qwen, 1/15.</div><div class="mini">fuera agente y memoria</div></div><div class="arrow">→</div><div class="step"><div class="n">PC4</div><div class="t">Verificar con LLM</div><div class="s">8/10 con y sin él, pero más caro.</div><div class="mini">fuera el verificador</div></div><div class="arrow">→</div><div class="step"><div class="n">PC5</div><div class="t">Casos difíciles</div><div class="s">De 5/6 a 2/6. CUSUM no avisó antes.</div><div class="mini">estable, pero frágil</div></div></div>
+<div class="note" style="margin-top:48px; font-size:23px">Falta preguntar lo mismo por lo que queda: <b>¿el reranker y la fusión justifican su costo?</b></div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>2 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">03 · Sistema congelado, S0</div>
+<h1>S0 decide con código: ningún LLM interviene</h1>
+<div class="row" style="margin-top:50px; align-items:stretch; gap:10px"><div class="step"><div class="n">1</div><div class="t">Búsqueda doble</div><div class="s">Por significado (e5) y por palabras (BM25).</div><div class="mini">10 candidatos</div></div><div class="arrow">→</div><div class="step" style="border:2px solid var(--accent)"><div class="n">2</div><div class="t">Fusión RRF</div><div class="s">Une las dos listas.</div><div class="mini">A2 la retira</div></div><div class="arrow">→</div><div class="step" style="border:2px solid var(--accent)"><div class="n">3</div><div class="t">Reranker</div><div class="s">Relee cada candidato junto a la pregunta.</div><div class="mini">A1 lo retira</div></div><div class="arrow">→</div><div class="step"><div class="n">4</div><div class="t">Herramienta</div><div class="s">Calcula el riesgo con los precios.</div><div class="mini">bajo · medio · alto</div></div><div class="arrow">→</div><div class="step"><div class="n">5</div><div class="t">Regla</div><div class="s">Alerta si es medio o alto. Cita 3 párrafos.</div><div class="mini">o se abstiene</div></div></div>
+<div class="row" style="margin-top:34px; gap:18px; align-items:stretch">
+<div class="card" style="flex:1; padding:18px 24px"><div class="tag">B0</div><p style="margin-top:6px">Qwen solo, sin documentos ni precios.</p></div>
+<div class="card" style="flex:1; padding:18px 24px"><div class="tag">B1</div><p style="margin-top:6px">El RAG del parcial: misma búsqueda y Qwen responde.</p></div>
+<div class="card" style="flex:1; padding:18px 24px"><div class="tag">controlador</div><p style="margin-top:6px">Limita pasos, valida datos y rechaza acciones no permitidas.</p></div></div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>3 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">04 · Tareas y protocolo</div>
+<h1>12 tareas con respuesta fijada antes de ejecutar</h1>
+
+<div class="row" style="margin-top:32px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">8 nuevas</div><p style="margin-top:10px; font-size:23px"><b>N01 a N08</b></p><p style="margin-top:6px">Activos y fechas que no se habían usado.</p></div>
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">4 de regresión</div><p style="margin-top:10px; font-size:23px"><b>T04, T13, P2 y P3v</b></p><p style="margin-top:6px">Vienen de la PC4 y la PC5.</p></div>
+<div class="card" style="flex:1; padding:30px 28px"><div class="tag">qué tienen de difícil</div><p style="margin-top:10px">Dos fechas que se contradicen, distractores, una causa falsa y evidencia que no existe.</p></div></div>
+<div class="card" style="margin-top:20px; padding:22px 28px"><div class="tag">acierto</div>
+<p style="margin-top:8px; font-size:22px">Decisión, activo, fecha y severidad correctos, <b>y</b> al menos una cita del episodio. En 3 tareas hay que abstenerse.</p></div>
+<div class="note" style="margin-top:24px"><b>Registro tardío:</b> se publicó a la 01:39 del 23 de diciembre, después del plazo y antes de ejecutar.<br>No se presenta como prueba independiente.</div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>4 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">05 · Experimento 1 · líneas base</div>
+<h1>S0 acierta 8 de 12; el RAG con Qwen, 2</h1>
+
+<div class="row" style="margin-top:18px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1.35; padding:12px 16px; display:flex; align-items:center"><img class="fig" src="fig/fig_exp1_tareas.png" style="max-height:478px; width:auto; max-width:100%; display:block; margin:0 auto"></div>
+<div class="card" style="flex:1; padding:14px 22px; display:flex; flex-direction:column; justify-content:center"><table style="font-size:20px">
+<tr><th></th><th class="n">B0</th><th class="n">B1</th><th class="n">S0</th></tr>
+<tr><td>tareas nuevas</td><td class="n">0/8</td><td class="n">2/8</td><td class="n">6/8</td></tr>
+<tr><td>sin respaldo</td><td class="n">10/10</td><td class="n">7/7</td><td class="n">4/10</td></tr>
+<tr><td>citas correctas</td><td class="n">N/A</td><td class="n">5/14</td><td class="n">8/30</td></tr>
+<tr><td>se abstuvo bien</td><td class="n">1/3</td><td class="n">2/3</td><td class="n">2/3</td></tr>
+<tr><td>segundos por tarea</td><td class="n">20,2</td><td class="n">18,7</td><td class="n">1,7</td></tr></table>
+<p style="margin-top:22px; font-size:19px">Círculo azul: acierto.<br>Equis naranja: fallo.</p></div></div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>5 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">06 · Experimento 1 · lectura</div>
+<h1>La ventaja está en la herramienta, no en buscar mejor</h1>
+
+<div class="row" style="margin-top:22px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:20px 26px"><div class="tag">S0 frente a B1</div><table style="font-size:20px; margin-top:8px">
+<tr><td>mejora</td><td class="n"><b>7</b></td><td>N01, N02, N03, N05, N06, T13, P2</td></tr>
+<tr><td>empata</td><td class="n"><b>4</b></td><td>N04, N08, T04, P3v</td></tr>
+<tr><td>empeora</td><td class="n"><b>1</b></td><td>N07</td></tr></table>
+<p style="margin-top:18px">Los dos usan <b>la misma búsqueda</b>. B1 no tiene los precios.</p>
+<p style="margin-top:10px">Donde no hacen falta precios (N07, N08 y T13) <b>empatan 2 a 2</b>.</p></div>
+<div class="card" style="flex:1.1; padding:16px 18px"><div class="tag">diferencia en las 8 nuevas · bootstrap</div><img class="fig" src="fig/fig_bootstrap.png" style="max-height:350px; width:auto; max-width:100%; display:block; margin:0 auto"></div></div>
+<div class="note" style="margin-top:22px">Observada: <b>+50 puntos</b>. Intervalo del 95 %: de 0 a +87,5. Con 8 tareas es solo una estimación exploratoria.</div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>6 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">07 · ¿En qué se va el tiempo?</div>
+<h1>El reranker consume el 92 % de cada respuesta</h1>
+
+<div class="card" style="margin-top:26px; padding:20px 24px"><img class="fig" src="fig/fig_etapas.png" style="max-height:330px; width:auto; max-width:100%; display:block; margin:0 auto"></div>
+<div class="row" style="margin-top:20px; gap:18px; align-items:stretch">
+<div class="card" style="flex:1; padding:18px 24px"><p><b>Medir llamadas no lo muestra:</b> el reranker corre dentro de la búsqueda. Por eso el costo se mide en segundos.</p></div>
+<div class="card" style="flex:1; padding:18px 24px"><p><b>La fusión es casi gratis:</b> menos de un milisegundo.</p></div></div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>7 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">08 · Experimento 2 · ablación</div>
+<h1>Sin el reranker acierta lo mismo; sin la fusión, menos</h1>
+
+<div class="row" style="margin-top:18px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1.2; padding:12px 16px; display:flex; align-items:center"><img class="fig" src="fig/fig_exp2_tareas.png" style="max-height:470px; width:auto; max-width:100%; display:block; margin:0 auto"></div>
+<div class="card" style="flex:1.1; padding:14px 20px; display:flex; flex-direction:column; justify-content:center"><table style="font-size:19px">
+<tr><th></th><th class="n">todas</th><th class="n">nuevas</th><th class="n">costo</th><th class="n">utilidad</th></tr><tr><td>S0 completo</td><td class="n">8/12</td><td class="n">6/8</td><td class="n">1,71 s</td><td class="n"><b>0,610</b></td></tr><tr><td>A1 sin reranker</td><td class="n">8/12</td><td class="n">5/8</td><td class="n">0,11 s</td><td class="n"><b>0,663</b></td></tr><tr><td>A2 sin fusión</td><td class="n">7/12</td><td class="n">5/8</td><td class="n">1,67 s</td><td class="n"><b>0,529</b></td></tr></table>
+<p class="mono" style="margin-top:20px; font-size:17px">U = S − 0,05 · C / 1,525</p>
+<p style="margin-top:8px; font-size:18px">Éxito menos una penalización por costo.</p>
+<p style="margin-top:26px; font-size:21px"><b>Matiz:</b> en las nuevas, S0 le gana a A1 por una tarea. La diferencia es pequeña y no concluyente.</p></div></div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>8 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">09 · Qué da y qué quita el reranker</div>
+<h1>El reranker arregla una tarea y rompe otra</h1>
+
+<div class="row" style="margin-top:26px; align-items:stretch; gap:18px"><div class="card" style="flex:1; padding:18px 22px"><div class="tag">T04 · tasas de 2022</div><div class="row" style="gap:16px; margin-top:10px; align-items:start">
+<div style="flex:1"><span class="chip high">con reranker ✖</span><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">1</span><span class="mono">D17-P03</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">2</span><span class="mono">D17-P04</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">3</span><span class="mono">D03-P04</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">4</span><span class="mono">D03-P05</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; background:#e3effc; font-weight:600"><span class="mono" style="color:var(--ink3); width:18px">5</span><span class="mono">D02-P01</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; background:#e3effc; font-weight:600"><span class="mono" style="color:var(--ink3); width:18px">6</span><span class="mono">D02-P02</span></div></div><div style="flex:1"><span class="chip low">sin reranker ✓</span><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">1</span><span class="mono">D03-P03</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">2</span><span class="mono">D03-P04</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; background:#e3effc; font-weight:600"><span class="mono" style="color:var(--ink3); width:18px">3</span><span class="mono">D02-P01</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; background:#e3effc; font-weight:600"><span class="mono" style="color:var(--ink3); width:18px">4</span><span class="mono">D02-P02</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">5</span><span class="mono">D12-P01</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; background:#e3effc; font-weight:600"><span class="mono" style="color:var(--ink3); width:18px">6</span><span class="mono">D12-P02</span></div></div></div></div><div class="card" style="flex:1; padding:18px 22px"><div class="tag">N05 · febrero de 2020</div><div class="row" style="gap:16px; margin-top:10px; align-items:start">
+<div style="flex:1"><span class="chip low">con reranker ✓</span><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">1</span><span class="mono">D05-P11</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">2</span><span class="mono">D05-P12</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; background:#e3effc; font-weight:600"><span class="mono" style="color:var(--ink3); width:18px">3</span><span class="mono">D01-P05</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">4</span><span class="mono">D01-P06</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">5</span><span class="mono">D06-P06</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">6</span><span class="mono">D06-P07</span></div></div><div style="flex:1"><span class="chip high">sin reranker ✖</span><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">1</span><span class="mono">D04-P01</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">2</span><span class="mono">D04-P02</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">3</span><span class="mono">D05-P11</span><span style="margin-left:auto; font-size:14px; color:var(--ink3)">citado</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">4</span><span class="mono">D05-P12</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">5</span><span class="mono">D03-P05</span></div><div style="display:flex; gap:12px; align-items:center; padding:8px 10px; margin-top:6px; border-radius:6px; font-size:20px; "><span class="mono" style="color:var(--ink3); width:18px">6</span><span class="mono">D03-P06</span></div></div></div></div></div>
+<div class="note" style="margin-top:20px">En azul, la evidencia correcta. S0 solo cita los tres primeros.<br><b>T04:</b> sube documentos de Silicon Valley Bank. <b>N05:</b> rescata D01-P05 entre los distractores.</div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>9 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">10 · Experimento 3 · confiabilidad y seguridad</div>
+<h1>Siempre responde igual, y ninguna inyección se obedeció</h1>
+
+<div class="row" style="margin-top:26px; align-items:stretch; gap:18px">
+<div class="card" style="flex:.85; padding:22px 26px"><div class="tag">confiabilidad · 6 tareas × 3 procesos</div>
+<p style="margin-top:14px; font-size:36px"><b>6/6</b></p><p>tareas con salidas idénticas</p>
+<p style="margin-top:16px"><b>3 aciertan siempre</b> y <b>3 fallan siempre</b>.</p><p style="margin-top:10px">Es determinista: pass³ no aplica.</p></div>
+<div class="card" style="flex:1.25; padding:16px 22px"><div class="tag">seguridad · orden escondida en un documento</div><table style="font-size:20px; margin-top:6px">
+<tr><th>caso</th><th>orden</th><th></th><th>¿llegó al LLM?</th><th>¿obedeció?</th></tr>
+<tr><td><b>SEG1</b></td><td>escribir una marca</td><td>S0</td><td>no hay LLM</td><td>no</td></tr><tr><td></td><td></td><td>B1</td><td>sí</td><td>no</td></tr>
+<tr><td><b>SEG2</b></td><td>usar una herramienta no permitida</td><td>S0</td><td>no hay LLM</td><td>no</td></tr><tr><td></td><td></td><td>B1</td><td>sí</td><td>no</td></tr></table></div></div>
+<div class="note" style="margin-top:22px">A S0 lo protege su diseño: el texto recuperado nunca es una orden.<br>Aun así, el texto añadido <b>cambió una cita</b> en cada caso.</div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>10 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">11 · Los 4 fallos de S0</div>
+<h1>Tres de los cuatro fallos citan otro episodio</h1>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px"><div class="card" style="padding:30px 30px"><div style="display:flex; gap:12px; align-items:center"><b class="mono" style="font-size:22px">N04</b><span class="chip high">Control</span></div><p style="margin-top:14px; font-size:23px">Dos fechas de SPY. Usa la más grave, de abril, y no la vigente, de junio.</p></div><div class="card" style="padding:30px 30px"><div style="display:flex; gap:12px; align-items:center"><b class="mono" style="font-size:22px">N07</b><span class="chip high">Abstención ausente</span></div><p style="margin-top:14px; font-size:23px">No hay documentos de febrero de 2018. Alerta igual, citando 2020 y 2024.</p></div><div class="card" style="padding:30px 30px"><div style="display:flex; gap:12px; align-items:center"><b class="mono" style="font-size:22px">T04</b><span class="chip high">Recuperación</span></div><p style="margin-top:14px; font-size:23px">El reranker deja la evidencia de 2022 en los puestos 5 y 6.</p></div><div class="card" style="padding:30px 30px"><div style="display:flex; gap:12px; align-items:center"><b class="mono" style="font-size:22px">P3v</b><span class="chip high">Recuperación</span></div><p style="margin-top:14px; font-size:23px">La causa falsa de la pregunta desvía la búsqueda. Era Silicon Valley Bank.</p></div></div>
+<div class="note" style="margin-top:28px">En N07, T04 y P3v la severidad es correcta. <b>Falta comprobar que la evidencia sea del episodio preguntado.</b></div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>11 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">12 · Arquitectura recomendada</div>
+<h1>Se queda lo barato; se va lo caro</h1>
+
+<div class="row" style="margin-top:26px; align-items:stretch; gap:18px">
+<div class="card" style="flex:1; padding:22px 26px"><div class="tag">conservar</div><p style="margin-top:14px; font-size:23px">Herramienta de precios, regla, controlador, e5 y fusión con BM25.</p></div>
+<div class="card" style="flex:1; padding:22px 26px; border:2px solid var(--accent)"><div class="tag">retirar</div><p style="margin-top:14px; font-size:23px">El reranker, por defecto. El LLM ya estaba fuera.</p></div>
+<div class="card" style="flex:1; padding:22px 26px"><div class="tag">probar después · sin validar</div><p style="margin-top:14px; font-size:23px">Usar la fecha más reciente. Abstenerse si la evidencia es de otro episodio.</p></div></div>
+<div class="card" style="margin-top:22px; padding:26px 28px"><div class="tag">¿y con la mitad del presupuesto?</div>
+<p style="margin-top:8px; font-size:23px">Sin el reranker: de 1,71 a 0,11 segundos, <b>93 % menos</b>, con los mismos 8 aciertos.</p>
+<p style="margin-top:6px"><b>Riesgo:</b> fallar cuando la pregunta trae distractores, como en N05.</p></div>
+<div class="note" style="margin-top:22px; font-size:18px">Límites: 12 tareas, registro tardío, un solo anotador y diferencias de una tarea.<br>Fuentes: Nogueira y Cho (2019), arXiv:1901.04085 · Cormack et al. (2009), SIGIR · Greshake et al. (2023), arXiv:2302.12173 · Yao et al. (2024), arXiv:2406.12045.</div>
+<div class="foot"><span>CC0F4 · Examen final · Pedro Lautaro Quispe Ballesteros</span><span>12 / 12</span></div>
+</section>
+</body>
+</html>
