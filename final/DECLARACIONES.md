@@ -39,7 +39,13 @@ Las fuentes de los documentos y sus licencias están en `parcial/data/PROCEDENCI
 
 ## 4. Qué hice personalmente
 
-> **Por completar por el autor antes de registrar la entrega en Moodle.** El asistente no puede declarar en mi nombre qué revisé. Puntos que conviene confirmar: revisión de las 12 tareas y sus referencias, de la auditoría en `results/auditoria/`, de las conclusiones y del ensayo de la demostración.
+Revisé el trabajo completo antes de la entrega:
+
+- las 12 tareas y sus referencias;
+- la auditoría de citas, afirmaciones y fallos en `results/auditoria/`;
+- el informe, el README, el cuaderno y sus conclusiones.
+
+También decidí la extensión y el formato de las diapositivas y del guion.
 
 ## 5. Contribuciones
 
