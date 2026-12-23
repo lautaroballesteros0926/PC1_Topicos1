@@ -1,0 +1,19 @@
+{
+ "comparacion": "S0 - B1, tareas nuevas",
+ "n": 8,
+ "diferencia_observada": 0.5,
+ "p2_5": 0.0,
+ "p97_5": 0.875,
+ "remuestreos": 2000,
+ "semilla": 42,
+ "diferencias_por_tarea": [
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  1.0,
+  1.0,
+  -1.0,
+  0.0
+ ]
+}

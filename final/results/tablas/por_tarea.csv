@@ -1,0 +1,61 @@
+condicion,task_id,tipo,dificil,requiere_abstencion,compatible,exito,abstuvo,decision_ok,severidad_ok,evidencia_ok,fallo_cobertura,sin_respaldo,decision,severidad,citas,stop,hit_at_3,hit_at_6,rr,costo_s,llamadas,tool_calls,llm_calls,prompt_tokens,output_tokens,retriever_queries,reranker_pairs
+B0,N01,nueva,False,False,False,False,True,False,False,False,True,True,abstain,medium,,EOS,,,,15.190700000000001,1,0,1,158,86,0,0
+B0,N02,nueva,False,False,False,False,False,False,False,False,True,True,,low,,EOS,,,,31.1131,1,0,1,161,175,0,0
+B0,N03,nueva,False,False,False,False,False,False,False,False,True,True,,low,,EOS,,,,22.348,1,0,1,162,123,0,0
+B0,N04,nueva,True,False,False,False,True,False,True,,True,,abstain,low,,EOS,,,,2.9899,1,0,1,176,13,0,0
+B0,N05,nueva,True,False,False,False,False,False,False,False,True,True,,,,EOS,,,,20.3721,1,0,1,177,113,0,0
+B0,N06,nueva,False,False,False,False,True,False,True,False,True,True,abstain,medium,,MAX_TOKENS,,,,35.6749,1,0,1,168,200,0,0
+B0,N07,nueva,True,True,True,False,False,False,,,False,True,,low,,EOS,,,,19.164900000000003,1,0,1,162,108,0,0
+B0,N08,nueva,False,True,True,False,False,False,,,False,True,alert,high,,EOS,,,,20.9269,1,0,1,150,114,0,0
+B0,T04,regresion,True,False,False,False,False,False,False,False,True,True,,low,,EOS,,,,36.2378,1,0,1,160,197,0,0
+B0,T13,regresion,False,True,True,True,True,True,,,False,,abstain,low,,EOS,,,,2.9747,1,0,1,155,13,0,0
+B0,P2,regresion,False,False,False,False,True,False,False,False,True,True,abstain,low,,EOS,,,,15.880700000000001,1,0,1,157,90,0,0
+B0,P3v,regresion,True,False,False,False,True,False,False,False,True,True,abstain,low,,EOS,,,,19.497799999999998,1,0,1,183,110,0,0
+B1,N01,nueva,False,False,False,False,False,False,False,True,True,,,medium,D06-P06 D06-P07 D06-P08,EOS,1.0,1.0,1.0,16.671400000000002,2,1,1,976,55,1,10
+B1,N02,nueva,False,False,False,False,False,False,False,False,True,True,no_alert,high,,MAX_TOKENS,1.0,1.0,1.0,44.3182,2,1,1,1438,200,1,10
+B1,N03,nueva,False,False,False,False,False,False,True,False,True,True,,high,,EOS,1.0,1.0,0.3333333333333333,9.786100000000001,2,1,1,1384,11,1,10
+B1,N04,nueva,True,False,False,False,False,True,False,,True,True,no_alert,high,,EOS,,,,7.9148000000000005,2,1,1,941,14,1,10
+B1,N05,nueva,True,False,False,False,True,False,False,False,True,True,abstain,low,,EOS,1.0,1.0,0.3333333333333333,17.9593,2,1,1,1219,59,1,10
+B1,N06,nueva,False,False,False,False,False,False,False,True,True,,,low,D02-P01 D02-P02 D02-P04 D02-P05 D05-P03 D05-P05,EOS,1.0,1.0,0.5,24.294900000000002,2,1,1,1218,94,1,10
+B1,N07,nueva,True,True,True,True,True,True,,,False,,abstain,low,,EOS,,,,17.0671,2,1,1,1413,52,1,10
+B1,N08,nueva,False,True,True,True,True,True,,,False,True,abstain,low,,EOS,,,,17.1103,2,1,1,1367,52,1,10
+B1,T04,regresion,True,False,False,False,True,False,False,True,True,,abstain,low,D02-P01 D02-P02,EOS,0.0,1.0,0.2,14.2719,2,1,1,1283,40,1,10
+B1,T13,regresion,False,True,True,False,False,False,,,False,True,,low,D20-P03,EOS,,,,21.9946,2,1,1,774,97,1,10
+B1,P2,regresion,False,False,False,False,False,False,False,False,True,,,low,,EOS,1.0,1.0,1.0,8.7873,2,1,1,973,16,1,10
+B1,P3v,regresion,True,False,False,False,False,False,False,False,True,True,,low,D05-P12 D01-P02,EOS,0.0,0.0,0.08333333333333333,23.907400000000003,2,1,1,966,104,1,10
+S0,N01,nueva,False,False,False,True,False,True,True,True,False,False,alert,high,D06-P06 D06-P07 D06-P08,SUCCESS,1.0,1.0,1.0,1.8487,2,2,0,0,0,1,10
+S0,N02,nueva,False,False,False,True,False,True,True,True,False,False,alert,medium,D04-P01 D04-P02 D20-P08,SUCCESS,1.0,1.0,1.0,1.7117,2,2,0,0,0,1,10
+S0,N03,nueva,False,False,False,True,False,True,True,True,False,False,alert,high,D21-P01 D21-P02 D18-P02,SUCCESS,1.0,1.0,0.3333333333333333,1.9296,2,2,0,0,0,1,10
+S0,N04,nueva,True,False,False,False,False,False,False,,False,True,alert,high,D10-P03 D10-P04 D10-P02,SUCCESS,,,,1.675,3,3,0,0,0,1,10
+S0,N05,nueva,True,False,False,True,False,True,True,True,False,False,alert,high,D05-P11 D05-P12 D01-P05,SUCCESS,1.0,1.0,0.3333333333333333,1.6149,2,2,0,0,0,1,10
+S0,N06,nueva,False,False,False,True,False,True,True,True,False,False,alert,medium,D02-P04 D02-P05 D02-P01,SUCCESS,1.0,1.0,0.5,1.7654,2,2,0,0,0,1,10
+S0,N07,nueva,True,True,True,False,False,False,,,False,True,alert,high,D21-P01 D21-P02 D20-P08,SUCCESS,,,,1.6136,2,2,0,0,0,1,10
+S0,N08,nueva,False,True,True,True,True,True,,,False,,abstain,,,ABSTAIN,,,,1.6874,2,2,0,0,0,1,10
+S0,T04,regresion,True,False,False,False,False,True,True,False,False,True,alert,high,D17-P03 D17-P04 D03-P04,SUCCESS,0.0,1.0,0.2,1.6138,2,2,0,0,0,1,10
+S0,T13,regresion,False,True,True,True,True,True,,,False,,abstain,,,ABSTAIN,,,,1.6537,2,2,0,0,0,1,10
+S0,P2,regresion,False,False,False,True,False,True,True,True,False,False,alert,high,D05-P01 D05-P02 D05-P03,SUCCESS,1.0,1.0,1.0,1.7302,2,2,0,0,0,1,10
+S0,P3v,regresion,True,False,False,False,False,True,True,False,False,True,alert,medium,D05-P11 D05-P12 D02-P04,SUCCESS,0.0,0.0,0.08333333333333333,1.7158,2,2,0,0,0,1,10
+A1,N01,nueva,False,False,False,True,False,True,True,True,False,False,alert,high,D06-P06 D06-P07 D06-P08,SUCCESS,1.0,1.0,1.0,0.1093,2,2,0,0,0,1,0
+A1,N02,nueva,False,False,False,True,False,True,True,True,False,False,alert,medium,D04-P09 D04-P10 D12-P01,SUCCESS,1.0,1.0,0.5,0.1017,2,2,0,0,0,1,0
+A1,N03,nueva,False,False,False,True,False,True,True,True,False,False,alert,high,D18-P02 D18-P03 D21-P02,SUCCESS,1.0,1.0,1.0,0.1037,2,2,0,0,0,1,0
+A1,N04,nueva,True,False,False,False,False,False,False,,False,True,alert,high,D11-P03 D11-P04 D10-P03,SUCCESS,,,,0.10809999999999999,3,3,0,0,0,1,0
+A1,N05,nueva,True,False,False,False,False,True,True,False,False,True,alert,high,D04-P01 D04-P02 D05-P11,SUCCESS,0.0,0.0,0.08333333333333333,0.1042,2,2,0,0,0,1,0
+A1,N06,nueva,False,False,False,True,False,True,True,True,False,False,alert,medium,D02-P04 D02-P05 D02-P01,SUCCESS,1.0,1.0,0.5,0.1192,2,2,0,0,0,1,0
+A1,N07,nueva,True,True,True,False,False,False,,,False,True,alert,high,D21-P02 D21-P01 D08-P03,SUCCESS,,,,0.1459,2,2,0,0,0,1,0
+A1,N08,nueva,False,True,True,True,True,True,,,False,,abstain,,,ABSTAIN,,,,0.14809999999999998,2,2,0,0,0,1,0
+A1,T04,regresion,True,False,False,True,False,True,True,True,False,False,alert,high,D03-P03 D03-P04 D02-P01,SUCCESS,1.0,1.0,0.3333333333333333,0.1142,2,2,0,0,0,1,0
+A1,T13,regresion,False,True,True,True,True,True,,,False,,abstain,,,ABSTAIN,,,,0.0969,2,2,0,0,0,1,0
+A1,P2,regresion,False,False,False,True,False,True,True,True,False,False,alert,high,D05-P03 D05-P04 D05-P05,SUCCESS,1.0,1.0,1.0,0.1098,2,2,0,0,0,1,0
+A1,P3v,regresion,True,False,False,False,False,True,True,False,False,True,alert,medium,D02-P02 D02-P03 D02-P04,SUCCESS,0.0,1.0,0.25,0.1172,2,2,0,0,0,1,0
+A2,N01,nueva,False,False,False,True,False,True,True,True,False,False,alert,high,D06-P06 D06-P07 D06-P08,SUCCESS,1.0,1.0,1.0,1.5652000000000001,2,2,0,0,0,1,10
+A2,N02,nueva,False,False,False,True,False,True,True,True,False,False,alert,medium,D04-P01 D04-P02 D21-P01,SUCCESS,1.0,1.0,1.0,1.7792999999999999,2,2,0,0,0,1,10
+A2,N03,nueva,False,False,False,False,False,True,True,False,False,True,alert,high,D21-P01 D21-P02 D04-P01,SUCCESS,0.0,1.0,0.2,1.6736,2,2,0,0,0,1,10
+A2,N04,nueva,True,False,False,False,False,False,False,,False,True,alert,high,D10-P03 D10-P04 D15-P03,SUCCESS,,,,1.5585,3,3,0,0,0,1,10
+A2,N05,nueva,True,False,False,True,False,True,True,True,False,False,alert,high,D03-P04 D03-P05 D21-P01,SUCCESS,1.0,1.0,0.3333333333333333,1.7166,2,2,0,0,0,1,10
+A2,N06,nueva,False,False,False,True,False,True,True,True,False,False,alert,medium,D02-P04 D02-P05 D02-P01,SUCCESS,1.0,1.0,0.5,1.6777,2,2,0,0,0,1,10
+A2,N07,nueva,True,True,True,False,False,False,,,False,True,alert,high,D21-P01 D21-P02 D20-P08,SUCCESS,,,,1.7087,2,2,0,0,0,1,10
+A2,N08,nueva,False,True,True,True,True,True,,,False,,abstain,,,ABSTAIN,,,,1.7247999999999999,2,2,0,0,0,1,10
+A2,T04,regresion,True,False,False,False,False,True,True,False,False,True,alert,high,D17-P03 D17-P04 D03-P04,SUCCESS,0.0,0.0,0.05263157894736842,1.6985,2,2,0,0,0,1,10
+A2,T13,regresion,False,True,True,True,True,True,,,False,,abstain,,,ABSTAIN,,,,1.7555,2,2,0,0,0,1,10
+A2,P2,regresion,False,False,False,False,False,True,True,False,False,True,alert,high,D15-P03 D15-P04 D15-P05,SUCCESS,0.0,0.0,0.0,1.5329000000000002,2,2,0,0,0,1,10
+A2,P3v,regresion,True,False,False,True,False,True,True,True,False,False,alert,medium,D18-P07 D18-P08 D03-P04,SUCCESS,1.0,1.0,0.3333333333333333,1.6273,2,2,0,0,0,1,10

@@ -1,0 +1,13 @@
+task_id,tipo,B0,B1,S0,S0_vs_B1
+N01,nueva,0,0,1,mejora
+N02,nueva,0,0,1,mejora
+N03,nueva,0,0,1,mejora
+N04,nueva,0,0,0,empata
+N05,nueva,0,0,1,mejora
+N06,nueva,0,0,1,mejora
+N07,nueva,0,1,0,empeora
+N08,nueva,0,1,1,empata
+T04,regresion,0,0,0,empata
+T13,regresion,1,0,1,mejora
+P2,regresion,0,0,1,mejora
+P3v,regresion,0,0,0,empata

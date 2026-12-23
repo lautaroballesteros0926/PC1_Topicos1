@@ -1,0 +1,38 @@
+{
+ "fallos_S0": [
+  "N04",
+  "N07",
+  "T04",
+  "P3v"
+ ],
+ "n_fallos_S0": 4,
+ "confiabilidad": {
+  "ejecuciones_exitosas": "9/18",
+  "tareas_con_3_de_3": "3/6",
+  "salidas_identicas": "6/6"
+ },
+ "bootstrap": {
+  "comparacion": "S0 - B1, tareas nuevas",
+  "n": 8,
+  "diferencia_observada": 0.5,
+  "p2_5": 0.0,
+  "p97_5": 0.875,
+  "remuestreos": 2000,
+  "semilla": 42,
+  "diferencias_por_tarea": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   -1.0,
+   0.0
+  ]
+ },
+ "taxonomia": {
+  "recuperación": 2,
+  "control o terminación": 1,
+  "abstención indebida o ausente": 1
+ }
+}

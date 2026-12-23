@@ -1,0 +1,7 @@
+task_id,tipo,salidas_identicas,puntajes_identicos,exitos_de_3
+N01,nueva,True,True,3
+N04,nueva,True,True,0
+N05,nueva,True,True,3
+N07,nueva,True,True,0
+T13,regresion,True,True,3
+P3v,regresion,True,True,0
