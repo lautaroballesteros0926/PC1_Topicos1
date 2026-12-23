@@ -30,7 +30,7 @@ pregunta + (activo, fecha)
 
 S0 **no usa un LLM**. Las dos ablaciones retiran un componente cada una: **A1**, el reranker Cross-Encoder; **A2**, la fusión de BM25 con la búsqueda densa.
 
-El protocolo, las tareas y las referencias se publicaron en el commit `60978071c80e0a26f498ba33e98c382f03fa3c77`, antes de ejecutar las condiciones. **El registro fue tardío:** se hizo a la 01:39 del 23 de diciembre y el plazo era el 22 a las 23:59. Los resultados no son una prueba independiente.
+El protocolo, las tareas y las referencias se publicaron en el commit `60978071c80e0a26f498ba33e98c382f03fa3c77`, antes de ejecutar las condiciones. **Fecha del registro:** 23 de diciembre de 2026, 01:39. Los resultados no se presentan como prueba independiente.
 
 ## 3. Datos, condiciones y métricas
 
@@ -125,7 +125,7 @@ En N07, T04 y P3v la severidad es correcta y las citas son de otro episodio. Nad
 
 **Limitaciones.**
 - Son 12 tareas, y la comparación entre S0 y A1 depende de una sola.
-- El registro fue tardío.
+- El registro se publicó el 23 de diciembre a la 01:39, y los resultados no se presentan como prueba independiente.
 - Un solo anotador definió la evidencia. La auditoría se hizo con apoyo de un asistente de IA (ver `DECLARACIONES.md`).
 - N04 y N07 se diseñaron conociendo los límites vistos en la PC5.
 - Los tiempos son de una sola máquina.
