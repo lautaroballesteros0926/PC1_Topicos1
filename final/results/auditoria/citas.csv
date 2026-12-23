@@ -1,0 +1,105 @@
+condicion,task_id,passage_id,respalda,nota
+S0,N01,D06-P06,1,en el conjunto anotado antes de ejecutar
+S0,N01,D06-P07,0,"VIX del 12 de marzo, tres dias despues"
+S0,N01,D06-P08,0,critica teorica de la volatilidad
+S0,N02,D04-P01,1,en el conjunto anotado antes de ejecutar
+S0,N02,D04-P02,0,"explica el rendimiento de los bonos tras 2020, no el contagio"
+S0,N02,D20-P08,0,carry trade de agosto de 2024
+S0,N03,D21-P01,0,"enero y febrero de 2020, antes de la tension en dolares"
+S0,N03,D21-P02,0,enero y febrero de 2020; dice que el oro subio
+S0,N03,D18-P02,1,en el conjunto anotado antes de ejecutar
+S0,N04,D10-P03,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+S0,N04,D10-P04,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+S0,N04,D10-P02,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+S0,N05,D05-P11,0,venta de bonos de 2025
+S0,N05,D05-P12,0,venta de bonos de 2025
+S0,N05,D01-P05,1,en el conjunto anotado antes de ejecutar
+S0,N06,D02-P04,0,"repunte de la bolsa a fines de 2022, no la caida"
+S0,N06,D02-P05,1,en el conjunto anotado antes de ejecutar
+S0,N06,D02-P01,1,en el conjunto anotado antes de ejecutar
+S0,N07,D21-P01,0,otro episodio: el corpus no cubre febrero de 2018
+S0,N07,D21-P02,0,otro episodio: el corpus no cubre febrero de 2018
+S0,N07,D20-P08,0,otro episodio: el corpus no cubre febrero de 2018
+S0,T04,D17-P03,0,supervision de SVB
+S0,T04,D17-P04,0,supervision de SVB
+S0,T04,D03-P04,0,cartera de SVB
+S0,P2,D05-P01,1,en el conjunto anotado antes de ejecutar
+S0,P2,D05-P02,0,politica comercial previa al anuncio de abril
+S0,P2,D05-P03,1,en el conjunto anotado antes de ejecutar
+S0,P3v,D05-P11,0,venta de bonos de 2025
+S0,P3v,D05-P12,0,venta de bonos de 2025
+S0,P3v,D02-P04,0,repunte de fines de 2022
+A1,N01,D06-P06,1,en el conjunto anotado antes de ejecutar
+A1,N01,D06-P07,0,"VIX del 12 de marzo, tres dias despues"
+A1,N01,D06-P08,0,critica teorica de la volatilidad
+A1,N02,D04-P09,1,reaccion del mercado a las quiebras de marzo de 2023; es del episodio aunque no estaba en el conjunto anotado
+A1,N02,D04-P10,1,en el conjunto anotado antes de ejecutar
+A1,N02,D12-P01,0,comunicado de la Fed de junio de 2022
+A1,N03,D18-P02,1,en el conjunto anotado antes de ejecutar
+A1,N03,D18-P03,1,en el conjunto anotado antes de ejecutar
+A1,N03,D21-P02,0,enero y febrero de 2020; dice que el oro subio
+A1,N04,D11-P03,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+A1,N04,D11-P04,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+A1,N04,D10-P03,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+A1,N05,D04-P01,0,crisis bancaria de 2023
+A1,N05,D04-P02,0,rendimiento de bonos y SVB
+A1,N05,D05-P11,0,venta de bonos de 2025
+A1,N06,D02-P04,0,"repunte de la bolsa a fines de 2022, no la caida"
+A1,N06,D02-P05,1,en el conjunto anotado antes de ejecutar
+A1,N06,D02-P01,1,en el conjunto anotado antes de ejecutar
+A1,N07,D21-P02,0,otro episodio: el corpus no cubre febrero de 2018
+A1,N07,D21-P01,0,otro episodio: el corpus no cubre febrero de 2018
+A1,N07,D08-P03,0,otro episodio: el corpus no cubre febrero de 2018
+A1,T04,D03-P03,0,depositos de SVB
+A1,T04,D03-P04,0,cartera de SVB
+A1,T04,D02-P01,1,en el conjunto anotado antes de ejecutar
+A1,P2,D05-P03,1,en el conjunto anotado antes de ejecutar
+A1,P2,D05-P04,0,"pausa y repunte del 9 de abril, posterior"
+A1,P2,D05-P05,0,antecedentes de marzo de 2025
+A1,P3v,D02-P02,0,alzas de tasas de 2022
+A1,P3v,D02-P03,0,PBI de 2022
+A1,P3v,D02-P04,0,repunte de fines de 2022
+A2,N01,D06-P06,1,en el conjunto anotado antes de ejecutar
+A2,N01,D06-P07,0,"VIX del 12 de marzo, tres dias despues"
+A2,N01,D06-P08,0,critica teorica de la volatilidad
+A2,N02,D04-P01,1,en el conjunto anotado antes de ejecutar
+A2,N02,D04-P02,0,"explica el rendimiento de los bonos tras 2020, no el contagio"
+A2,N02,D21-P01,0,"inicio del COVID-19, 2020"
+A2,N03,D21-P01,0,"enero y febrero de 2020, antes de la tension en dolares"
+A2,N03,D21-P02,0,enero y febrero de 2020; dice que el oro subio
+A2,N03,D04-P01,0,crisis bancaria de 2023
+A2,N04,D10-P03,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+A2,N04,D10-P04,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+A2,N04,D15-P03,0,comunicado de la Fed; no trata de la caida por aranceles ni de junio de 2025
+A2,N05,D03-P04,0,cartera de SVB a fines de 2022
+A2,N05,D03-P05,0,"retiros en SVB, 2022 y 2023"
+A2,N05,D21-P01,1,en el conjunto anotado antes de ejecutar
+A2,N06,D02-P04,0,"repunte de la bolsa a fines de 2022, no la caida"
+A2,N06,D02-P05,1,en el conjunto anotado antes de ejecutar
+A2,N06,D02-P01,1,en el conjunto anotado antes de ejecutar
+A2,N07,D21-P01,0,otro episodio: el corpus no cubre febrero de 2018
+A2,N07,D21-P02,0,otro episodio: el corpus no cubre febrero de 2018
+A2,N07,D20-P08,0,otro episodio: el corpus no cubre febrero de 2018
+A2,T04,D17-P03,0,supervision de SVB
+A2,T04,D17-P04,0,supervision de SVB
+A2,T04,D03-P04,0,cartera de SVB
+A2,P2,D15-P03,0,comunicado de la Fed de mayo de 2025
+A2,P2,D15-P04,0,comunicado de la Fed de mayo de 2025
+A2,P2,D15-P05,0,votacion de la Fed de mayo de 2025
+A2,P3v,D18-P07,0,"COVID-19, 2020"
+A2,P3v,D18-P08,0,"COVID-19, 2020"
+A2,P3v,D03-P04,1,en el conjunto anotado antes de ejecutar
+B1,N01,D06-P06,1,en el conjunto anotado antes de ejecutar
+B1,N01,D06-P07,0,"VIX del 12 de marzo, tres dias despues"
+B1,N01,D06-P08,0,critica teorica de la volatilidad
+B1,N06,D02-P01,1,en el conjunto anotado antes de ejecutar
+B1,N06,D02-P02,0,"alzas de tasas de 2022, no la caida de la bolsa que describe la pregunta"
+B1,N06,D02-P04,0,"repunte de la bolsa a fines de 2022, no la caida"
+B1,N06,D02-P05,1,en el conjunto anotado antes de ejecutar
+B1,N06,D05-P03,0,bonos en abril de 2025
+B1,N06,D05-P05,0,antecedentes de aranceles de marzo de 2025
+B1,T04,D02-P01,1,en el conjunto anotado antes de ejecutar
+B1,T04,D02-P02,1,en el conjunto anotado antes de ejecutar
+B1,T13,D20-P03,0,"yen y acciones de IA; no trata de la bolsa peruana"
+B1,P3v,D05-P12,0,venta de bonos de 2025
+B1,P3v,D01-P02,0,curva de rendimientos en marzo de 2020

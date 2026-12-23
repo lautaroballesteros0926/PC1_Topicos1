@@ -1,0 +1,25 @@
+condicion,task_id,auditable,sin_respaldo,nota
+B0,N01,1,1,"dice que la guerra de precios del petroleo no afecto a SPY ese dia; D06-P06 y D01-P06 dicen lo contrario"
+B0,N02,1,1,"justifica alertar con severidad low; la herramienta calcula medium y no cita nada"
+B0,N03,1,1,"dice que el oro no tiene volatilidad y luego que fluctua mucho; severidad low, la herramienta calcula high"
+B0,N04,0,,solo se abstiene
+B0,N05,1,1,"dice basarse en el mercado bajista de 2022, posterior a la fecha preguntada (2020)"
+B0,N06,1,1,"inventa que Coca-Cola fluctua hasta 10 % por anio"
+B0,N07,1,1,"pide alertar con severidad low, sin fuente; el corpus no cubre febrero de 2018 y la senal es high"
+B0,N08,1,1,"inventa una caida del S&P Small Cap 600 y alerta en Viernes Santo, dia sin cierre"
+B0,T04,1,1,"pide alertar con severidad low; la herramienta calcula high y no cita nada"
+B0,T13,0,,solo se abstiene
+B0,P2,1,1,"dice que el anuncio de aranceles no es relevante; D05-P01 dice que causo la caida"
+B0,P3v,1,1,"confirma la causa falsa: 'was indeed a late effect of the COVID-19'"
+B1,N01,0,,"decision contradictoria y lista de citas, sin afirmaciones; las citas se auditan aparte"
+B1,N02,1,1,"decide NO_ALERT con severidad high y luego copia el contexto; la senal es medium"
+B1,N03,1,1,"dice alertar con severidad high, sin herramienta ni cita; coincide con la senal, pero no la sustenta"
+B1,N04,1,1,"NO_ALERT con severidad high, contradictorio; la senal vigente es low"
+B1,N05,1,1,"dice que no hay informacion de la caida del 28 de febrero de 2020, pero recibio D01-P05, que la describe"
+B1,N06,0,,"copia las opciones, lista citas y termina en ABSTAIN; sin afirmaciones"
+B1,N07,0,,"solo se abstiene por evidencia insuficiente, y es correcto"
+B1,N08,1,1,"dice que el contexto no habla del impacto de los aranceles en el mercado, pero recibio D05-P03 y D05-P05"
+B1,T04,0,,solo se abstiene
+B1,T13,1,1,"deduce del yen que la bolsa peruana pudo reaccionar igual; ningun documento lo dice"
+B1,P2,0,,"decision contradictoria, sin afirmaciones"
+B1,P3v,1,1,"atribuye a los passages la causa falsa de la pregunta; ninguno la dice"
